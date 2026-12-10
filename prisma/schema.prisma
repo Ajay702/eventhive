@@ -1,0 +1,231 @@
+// EventHive database schema (PostgreSQL)
+// Run `npx prisma migrate dev` after changing this file.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Accounts
+// ---------------------------------------------------------------------------
+
+model Organization {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  phone        String
+  passwordHash String
+  logoUrl      String?
+  description  String?
+  isActive     Boolean  @default(true) // admins can deactivate an organization
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  events Event[]
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Events
+// ---------------------------------------------------------------------------
+
+enum EventMode {
+  OFFLINE
+  ONLINE
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+}
+
+model Event {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  slug        String    @unique // public URL: /event/<slug>
+  name        String
+  description String
+  category    String
+  startAt     DateTime
+  endAt       DateTime
+  mode        EventMode @default(OFFLINE)
+  venue       String? // address for offline events
+  onlineUrl   String? // meeting link for online events
+
+  organizerName String
+  contactEmail  String
+  contactPhone  String?
+
+  bannerUrl String?
+  logoUrl   String?
+  images    String[] // extra gallery images
+  videoUrl  String? // promotional video (YouTube etc.)
+
+  status           EventStatus @default(DRAFT)
+  registrationOpen Boolean     @default(true) // organizer can close registrations manually
+  maxRegistrations Int? // overall cap across all ticket categories (null = sum of categories)
+  registrationStartAt DateTime?
+  registrationEndAt   DateTime?
+
+  // Moderation by platform admin
+  takenDown      Boolean @default(false)
+  takedownReason String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  landingPage      LandingPage?
+  formFields       FormField[]
+  ticketCategories TicketCategory[]
+  registrations    Registration[]
+
+  @@index([organizationId])
+  @@index([status, startAt])
+}
+
+// ---------------------------------------------------------------------------
+// Landing page builder
+// ---------------------------------------------------------------------------
+
+model LandingPage {
+  id      String @id @default(cuid())
+  eventId String @unique
+  event   Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  template        String   @default("classic") // classic | modern | minimal
+  heroHeading     String
+  heroSubheading  String?
+  highlights      String[]
+  primaryColor    String   @default("#4f46e5")
+  accentColor     String   @default("#f59e0b")
+  backgroundColor String   @default("#ffffff")
+  textColor       String   @default("#0f172a")
+  fontFamily      String   @default("inter")
+  buttonStyle     String   @default("rounded") // rounded | pill | square
+
+  sections  PageSection[]
+  updatedAt DateTime      @updatedAt
+}
+
+enum SectionType {
+  ABOUT
+  SCHEDULE
+  SPEAKERS
+  SPONSORS
+  VENUE
+  FAQ
+  CONTACT
+  GALLERY
+}
+
+model PageSection {
+  id            String      @id @default(cuid())
+  landingPageId String
+  landingPage   LandingPage @relation(fields: [landingPageId], references: [id], onDelete: Cascade)
+
+  type     SectionType
+  title    String
+  position Int
+  visible  Boolean     @default(true)
+  // Section specific payload, e.g. { items: [{ time, title, description }] } for SCHEDULE.
+  // The shape for every type is defined and validated in src/lib/sections.ts.
+  content  Json
+
+  @@index([landingPageId, position])
+}
+
+// ---------------------------------------------------------------------------
+// Registration form builder
+// ---------------------------------------------------------------------------
+
+enum FieldType {
+  SHORT_TEXT
+  LONG_TEXT
+  EMAIL
+  PHONE
+  NUMBER
+  DROPDOWN
+  RADIO
+  CHECKBOX
+  DATE
+  FILE
+}
+
+model FormField {
+  id       String @id @default(cuid())
+  eventId  String
+  event    Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  // "name" / "email" / "phone" for the built-in fields that every registration needs.
+  // Built-in name/email cannot be removed because the confirmation email depends on them.
+  systemKey   String?
+  label       String
+  type        FieldType
+  required    Boolean   @default(false)
+  placeholder String?
+  helpText    String?
+  options     String[] // for DROPDOWN / RADIO / CHECKBOX
+  minLength   Int?
+  maxLength   Int?
+  minValue    Float?
+  maxValue    Float?
+  position    Int
+
+  @@index([eventId, position])
+}
+
+// ---------------------------------------------------------------------------
+// Tickets & registrations
+// ---------------------------------------------------------------------------
+
+model TicketCategory {
+  id          String  @id @default(cuid())
+  eventId     String
+  event       Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  quantity    Int
+  position    Int
+
+  registrations Registration[]
+
+  @@index([eventId])
+}
+
+model Registration {
+  id               String         @id @default(cuid())
+  code             String         @unique // human friendly registration ID, e.g. EVH-7K2M9QXP
+  eventId          String
+  event            Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  ticketCategoryId String
+  ticketCategory   TicketCategory @relation(fields: [ticketCategoryId], references: [id], onDelete: NoAction) // categories with registrations cannot be deleted
+
+  // Copied out of the answers so we can search / email without parsing JSON
+  name  String
+  email String
+  phone String?
+
+  // Snapshot of every submitted field: [{ fieldId, label, type, value }]
+  // Keeping the label means old registrations still read correctly if the form changes later.
+  answers Json
+
+  createdAt DateTime @default(now())
+
+  @@index([eventId, createdAt])
+  @@index([eventId, email])
+}

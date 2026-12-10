@@ -46,6 +46,11 @@ export function handle<Ctx>(fn: (req: Request, ctx: Ctx) => Promise<Response>) {
 }
 
 export async function readJson(req: Request) {
+  // Requiring a JSON content type means a plain cross-site HTML form can't call
+  // these endpoints (basic CSRF protection, together with SameSite cookies).
+  if (!req.headers.get("content-type")?.includes("application/json")) {
+    throw new ApiError(415, "Content-Type must be application/json");
+  }
   try {
     return await req.json();
   } catch {

@@ -75,7 +75,7 @@ export function FormBuilder({ eventId, initialFields }: { eventId: string; initi
       const res = await api<{ fields: PublicField[] }>(`/api/events/${eventId}/form`, { method: "PUT", body: payload });
       setFields(res.fields); // replace temporary IDs with the saved ones
       setDirty(false);
-      setMessage({ tone: "success", text: "Registration form saved. It is live on the event page." });
+      setMessage({ tone: "success", text: "Registration form saved." });
       router.refresh();
     } catch (err) {
       setMessage({ tone: "error", text: (err as ApiClientError).message });

@@ -5,34 +5,40 @@ import { z } from "zod";
 // these schemas define and validate that payload per section type.
 
 const text = (max: number) => z.string().trim().max(max);
-const optionalUrl = z.union([z.literal(""), z.string().trim().max(1000)]).optional();
+// Only uploaded files or http(s) links: blocks "javascript:" URLs from ending up in href/src (XSS)
+const safeUrl = z
+  .string()
+  .trim()
+  .max(1000)
+  .refine((v) => v === "" || v.startsWith("/api/files/") || /^https?:\/\//i.test(v), "Links must start with http:// or https://");
+const optionalUrl = safeUrl.optional();
 
 export const sectionContentSchemas = {
   ABOUT: z.object({ body: text(5000).default(""), image: optionalUrl }),
   SCHEDULE: z.object({
     items: z
-      .array(z.object({ time: text(60), title: text(150), description: text(500).optional() }))
+      .array(z.object({ time: text(60).default(""), title: text(150).default(""), description: text(500).optional() }))
       .max(50)
       .default([]),
   }),
   SPEAKERS: z.object({
     items: z
-      .array(z.object({ name: text(100), role: text(150).optional(), bio: text(600).optional(), photo: optionalUrl }))
+      .array(z.object({ name: text(100).default(""), role: text(150).optional(), bio: text(600).optional(), photo: optionalUrl }))
       .max(50)
       .default([]),
   }),
   SPONSORS: z.object({
     items: z
-      .array(z.object({ name: text(100), tier: text(50).optional(), logo: optionalUrl, url: optionalUrl }))
+      .array(z.object({ name: text(100).default(""), tier: text(50).optional(), logo: optionalUrl, url: optionalUrl }))
       .max(50)
       .default([]),
   }),
   VENUE: z.object({ address: text(500).optional(), directions: text(1000).optional(), mapUrl: optionalUrl }),
   FAQ: z.object({
-    items: z.array(z.object({ question: text(300), answer: text(2000) })).max(50).default([]),
+    items: z.array(z.object({ question: text(300).default(""), answer: text(2000).default("") })).max(50).default([]),
   }),
   CONTACT: z.object({ email: text(200).optional(), phone: text(40).optional(), note: text(500).optional() }),
-  GALLERY: z.object({ images: z.array(z.string().max(1000)).max(24).default([]) }),
+  GALLERY: z.object({ images: z.array(safeUrl).max(24).default([]) }),
 } as const;
 
 export type SectionType = keyof typeof sectionContentSchemas;
@@ -80,6 +86,14 @@ export const landingPageSchema = z.object({
   template: z.enum(["classic", "modern", "minimal"]),
   heroHeading: z.string().trim().min(1, "Heading is required").max(150),
   heroSubheading: z.string().trim().max(300).optional().nullable(),
+  heroImageUrl: z
+    .string()
+    .trim()
+    .max(1000)
+    .refine((v) => v === "" || v.startsWith("/api/files/") || /^https?:\/\//.test(v), "Invalid image URL")
+    .optional()
+    .nullable()
+    .transform((v) => (v ? v : null)),
   highlights: z.array(z.string().trim().min(1).max(120)).max(12),
   primaryColor: hex,
   accentColor: hex,

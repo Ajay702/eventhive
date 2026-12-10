@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db";
 import { handle, ok, parseBody, requireOrg } from "@/lib/api";
-import { getOwnedEvent } from "@/lib/events";
+import { getOwnedEvent, toPublicFields } from "@/lib/events";
 import { CHOICE_TYPES, formFieldsSchema } from "@/lib/validation";
 
 // PUT /api/events/:id/form — save the registration form.
@@ -43,5 +43,6 @@ export const PUT = handle(async (req, ctx: RouteContext<"/api/events/[id]/form">
     }
   });
 
-  return ok({ ok: true });
+  const saved = await prisma.formField.findMany({ where: { eventId: id }, orderBy: { position: "asc" } });
+  return ok({ fields: toPublicFields(saved) });
 });

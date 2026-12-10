@@ -52,7 +52,7 @@ export function LandingPage({
               <SectionView key={s.id} section={s} event={event} template={t} />
             ))}
           </div>
-          <aside id="register" className={cn("scroll-mt-6", t !== "minimal" && "@5xl:sticky @5xl:top-6 @5xl:self-start")}>
+          <aside id="register" className="scroll-mt-6">
             {registration}
           </aside>
         </div>

@@ -17,10 +17,10 @@ import { SectionContentEditor } from "./section-editor";
 type Tab = "design" | "hero" | "sections";
 
 const PRESETS = [
-  { name: "Indigo", primaryColor: "#4f46e5", accentColor: "#f59e0b", backgroundColor: "#ffffff", textColor: "#0f172a" },
+  { name: "Ocean", primaryColor: "#2563eb", accentColor: "#f59e0b", backgroundColor: "#ffffff", textColor: "#0f172a" },
   { name: "Emerald", primaryColor: "#059669", accentColor: "#0ea5e9", backgroundColor: "#ffffff", textColor: "#052e16" },
   { name: "Sunset", primaryColor: "#e11d48", accentColor: "#f97316", backgroundColor: "#fff7ed", textColor: "#1c1917" },
-  { name: "Midnight", primaryColor: "#a78bfa", accentColor: "#22d3ee", backgroundColor: "#0f172a", textColor: "#f1f5f9" },
+  { name: "Midnight", primaryColor: "#38bdf8", accentColor: "#fbbf24", backgroundColor: "#0b1220", textColor: "#f1f5f9" },
 ];
 
 /** Drops list items the organizer added but left completely empty. */

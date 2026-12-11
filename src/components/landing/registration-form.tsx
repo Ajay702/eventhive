@@ -127,14 +127,14 @@ export function RegistrationForm({
               <label
                 key={t.id}
                 className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm transition ${
-                  soldOut ? "cursor-not-allowed opacity-50" : ticketId === t.id ? "border-[var(--lp-primary,#4f46e5)] bg-slate-50 ring-1 ring-[var(--lp-primary,#4f46e5)]" : "border-slate-200 hover:border-slate-300"
+                  soldOut ? "cursor-not-allowed opacity-50" : ticketId === t.id ? "border-[var(--lp-primary,#2563eb)] bg-slate-50 ring-1 ring-[var(--lp-primary,#2563eb)]" : "border-slate-200 hover:border-slate-300"
                 }`}
               >
                 <input
                   type="radio"
                   name="ticket"
                   className="mt-0.5"
-                  style={{ accentColor: "var(--lp-primary, #4f46e5)" }}
+                  style={{ accentColor: "var(--lp-primary, #2563eb)" }}
                   disabled={soldOut}
                   checked={ticketId === t.id}
                   onChange={() => setTicketId(t.id)}
@@ -171,7 +171,7 @@ export function RegistrationForm({
         type="submit"
         disabled={submitting}
         className="mt-6 flex h-12 w-full items-center justify-center gap-2 font-semibold text-white shadow-sm transition hover:opacity-90 disabled:opacity-60"
-        style={{ background: "var(--lp-primary, #4f46e5)", borderRadius: "var(--lp-radius, 10px)" }}
+        style={{ background: "var(--lp-primary, #2563eb)", borderRadius: "var(--lp-radius, 10px)" }}
       >
         {submitting && <Spinner className="h-4 w-4" />}
         {submitting ? "Registering…" : "Complete registration"}
@@ -231,7 +231,7 @@ function FieldInput({
         <div className="flex flex-wrap gap-x-5 gap-y-2" role="radiogroup" id={id} tabIndex={-1}>
           {field.options.map((o) => (
             <label key={o} className="flex items-center gap-2 text-sm">
-              <input type="radio" name={field.id} checked={str === o} onChange={() => onChange(o)} onBlur={onBlur} style={{ accentColor: "var(--lp-primary, #4f46e5)" }} />
+              <input type="radio" name={field.id} checked={str === o} onChange={() => onChange(o)} onBlur={onBlur} style={{ accentColor: "var(--lp-primary, #2563eb)" }} />
               {o}
             </label>
           ))}
@@ -249,7 +249,7 @@ function FieldInput({
                 checked={selected.includes(o)}
                 onChange={(e) => onChange(e.target.checked ? [...selected, o] : selected.filter((x) => x !== o))}
                 onBlur={onBlur}
-                style={{ accentColor: "var(--lp-primary, #4f46e5)" }}
+                style={{ accentColor: "var(--lp-primary, #2563eb)" }}
               />
               {o}
             </label>

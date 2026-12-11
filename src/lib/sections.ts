@@ -80,7 +80,7 @@ export function fontCss(id: string) {
   return (FONTS.find((f) => f.id === id) ?? FONTS[0]).css;
 }
 
-const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a hex colour like #4f46e5");
+const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a hex colour like #2563eb");
 
 export const landingPageSchema = z.object({
   template: z.enum(["classic", "modern", "minimal"]),

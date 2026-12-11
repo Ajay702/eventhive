@@ -2,24 +2,26 @@
 @import "tw-animate-css";
 
 /*
- * Design tokens (shadcn/ui conventions): neutral zinc greys, one indigo brand colour,
- * Geist for UI text. The "slate" scale is mapped onto zinc so every grey in the app is
+ * Design tokens (shadcn/ui conventions): neutral zinc greys, near-black primary buttons,
+ * one blue accent, Geist for UI text and Instrument Serif for a few display accents. The "slate" scale is mapped onto zinc so every grey in the app is
  * the same neutral tone.
  */
 @theme inline {
   --font-sans: var(--font-geist-sans), var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #c7d2fe;
-  --color-brand-300: #a5b4fc;
-  --color-brand-400: #818cf8;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-800: #3730a3;
-  --color-brand-900: #312e81;
+  /* Accent: a clear blue (Tailwind blue). Primary actions use near-black ink. */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+  --font-serif: var(--font-instrument), Georgia, serif;
 
   --color-slate-50: var(--color-zinc-50);
   --color-slate-100: var(--color-zinc-100);

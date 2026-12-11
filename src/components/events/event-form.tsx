@@ -116,7 +116,7 @@ export function EventForm({ initial, eventId }: { initial: EventFormValues; even
                 className={cn(
                   "flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition",
                   i < step && "bg-brand-600 text-white",
-                  i === step && "bg-white text-brand-700 ring-2 ring-brand-600 shadow-[0_0_0_4px_rgb(99_102_241/0.12)]",
+                  i === step && "bg-white text-brand-700 ring-2 ring-brand-600 shadow-[0_0_0_4px_rgb(59_130_246/0.12)]",
                   i > step && "bg-white text-slate-400 ring-1 ring-slate-200",
                 )}
               >

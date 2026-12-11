@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Admin login" };
 export default function AdminLoginPage() {
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-zinc-950 px-4">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgb(99_102_241/0.3),transparent_60%)]" aria-hidden />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgb(59_130_246/0.25),transparent_60%)]" aria-hidden />
       <div className="relative mb-6 flex items-center gap-2 text-white">
         <LogoMark className="size-8" />
         <span className="font-semibold tracking-tight">EventHive</span>

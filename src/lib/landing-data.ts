@@ -26,7 +26,7 @@ export function toLandingProps(event: Event, page: (LandingPage & { sections: Pa
     heroSubheading: page?.heroSubheading ?? null,
     heroImageUrl: page?.heroImageUrl ?? null,
     highlights: page?.highlights ?? [],
-    primaryColor: page?.primaryColor ?? "#4f46e5",
+    primaryColor: page?.primaryColor ?? "#2563eb",
     accentColor: page?.accentColor ?? "#f59e0b",
     backgroundColor: page?.backgroundColor ?? "#ffffff",
     textColor: page?.textColor ?? "#0f172a",

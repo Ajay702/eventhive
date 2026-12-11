@@ -18,7 +18,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-brand-600 text-white shadow-xs hover:bg-brand-700 shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]",
+        primary: "bg-zinc-900 text-white shadow-xs hover:bg-zinc-800 shadow-[inset_0_1px_0_rgb(255_255_255/0.1)]",
         secondary: "border border-zinc-200 bg-white text-zinc-900 shadow-xs hover:bg-zinc-50 hover:border-zinc-300",
         ghost: "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900",
         danger: "bg-red-600 text-white shadow-xs hover:bg-red-700",

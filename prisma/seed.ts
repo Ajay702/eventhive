@@ -69,7 +69,7 @@ async function main() {
           heroHeading: "TechFest 2027",
           heroSubheading: "Build, learn and connect with 300+ student developers",
           highlights: ["12 expert talks", "Hands-on AI workshop", "6-hour mini hackathon", "Free lunch & swag"],
-          primaryColor: "#4f46e5",
+          primaryColor: "#2563eb",
           accentColor: "#f59e0b",
           fontFamily: "poppins",
           sections: {

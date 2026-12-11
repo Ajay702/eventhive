@@ -18,12 +18,14 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <p className="text-xs text-zinc-400">© EventHive</p>
       </div>
       <div className="relative hidden overflow-hidden bg-zinc-950 lg:block">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgb(99_102_241/0.35),transparent_55%),radial-gradient(circle_at_80%_80%,rgb(217_70_239/0.18),transparent_50%)]" aria-hidden />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgb(59_130_246/0.3),transparent_55%),radial-gradient(circle_at_80%_80%,rgb(16_185_129/0.15),transparent_50%)]" aria-hidden />
         <div className="absolute inset-0 [background-image:radial-gradient(rgb(255_255_255/0.08)_1px,transparent_1px)] [background-size:22px_22px]" aria-hidden />
         <div className="relative flex h-full flex-col justify-between p-12">
           <LogoMark className="size-9" />
           <div>
-            <h2 className="max-w-md text-3xl font-semibold tracking-tight text-white">Everything you need to run a great event.</h2>
+            <h2 className="max-w-md text-3xl font-semibold tracking-tight text-white">
+              Everything you need to run a <span className="font-serif text-[1.1em] font-normal italic tracking-normal">great event.</span>
+            </h2>
             <ul className="mt-8 space-y-4">
               {POINTS.map((p) => (
                 <li key={p.text} className="flex items-start gap-3 text-sm text-zinc-300">
@@ -42,7 +44,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             </div>
             <div className="mt-3 flex h-16 items-end gap-1.5">
               {[30, 45, 38, 60, 52, 75, 90].map((h, i) => (
-                <div key={i} className="flex-1 rounded-sm bg-gradient-to-t from-brand-500/60 to-brand-300/80" style={{ height: `${h}%` }} />
+                <div key={i} className="flex-1 rounded-sm bg-gradient-to-t from-brand-500/70 to-sky-300/80" style={{ height: `${h}%` }} />
               ))}
             </div>
           </div>

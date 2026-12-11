@@ -112,7 +112,7 @@ model LandingPage {
   heroSubheading  String?
   heroImageUrl    String? // overrides the event banner on the landing page
   highlights      String[]
-  primaryColor    String   @default("#4f46e5")
+  primaryColor    String   @default("#2563eb")
   accentColor     String   @default("#f59e0b")
   backgroundColor String   @default("#ffffff")
   textColor       String   @default("#0f172a")

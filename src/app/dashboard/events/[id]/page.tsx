@@ -161,7 +161,7 @@ async function Overview({ id, justCreated }: { id: string; justCreated: boolean 
                       </span>
                     </div>
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
-                      <div className="h-full rounded-full bg-gradient-to-r from-brand-500 to-violet-500" style={{ width: `${pct}%` }} />
+                      <div className="h-full rounded-full bg-gradient-to-r from-brand-600 to-sky-400" style={{ width: `${pct}%` }} />
                     </div>
                     <p className="mt-1 text-xs text-slate-500">{availability.perCategory[c.id] ?? 0} seats left</p>
                   </li>

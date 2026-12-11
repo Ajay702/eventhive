@@ -15,7 +15,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/tickets/[code]"
   const reg = await getTicket(code);
   if (!reg) return new Response("Ticket not found", { status: 404 });
 
-  const color = reg.event.landingPage?.primaryColor ?? "#4f46e5";
+  const color = reg.event.landingPage?.primaryColor ?? "#2563eb";
   const where = reg.event.mode === "ONLINE" ? "Online event" : reg.event.venue ?? "";
   const qr = (await ticketQrSvg(reg.code)).replace("<svg ", '<svg x="560" y="70" width="200" height="200" ');
 

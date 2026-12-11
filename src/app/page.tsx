@@ -61,7 +61,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden">
         <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_70%)]" aria-hidden />
         <div
-          className="absolute left-1/2 top-[-12rem] h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-200/60 via-fuchsia-200/40 to-amber-100/50 blur-3xl"
+          className="absolute left-1/2 top-[-12rem] h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-sky-100/70 via-brand-100/50 to-emerald-50/60 blur-3xl"
           aria-hidden
         />
         <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 text-center sm:px-6 sm:pt-24">
@@ -69,7 +69,7 @@ export default function HomePage() {
             href="/signup"
             className="mx-auto inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/80 py-1 pl-1 pr-3 text-xs font-medium text-zinc-700 shadow-xs backdrop-blur transition hover:border-zinc-300"
           >
-            <span className="inline-flex items-center gap-1 rounded-full bg-brand-600 px-2 py-0.5 text-white">
+            <span className="inline-flex items-center gap-1 rounded-full bg-zinc-900 px-2 py-0.5 text-white">
               <Sparkles className="size-3" aria-hidden /> Free
             </span>
             Event registration for clubs, colleges and communities
@@ -77,7 +77,7 @@ export default function HomePage() {
           </Link>
           <h1 className="mx-auto mt-6 max-w-3xl text-balance text-4xl font-semibold tracking-tight text-zinc-950 sm:text-6xl">
             Launch your event page{" "}
-            <span className="bg-gradient-to-r from-brand-600 via-violet-600 to-fuchsia-500 bg-clip-text text-transparent">in minutes</span>
+            <span className="font-serif text-[1.08em] font-normal italic tracking-normal text-brand-600">in minutes</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-pretty text-lg text-zinc-600">
             Create the event, design a beautiful landing page, build the registration form and share one link. Manage every participant from a single dashboard.
@@ -159,8 +159,10 @@ export default function HomePage() {
             className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/60 to-transparent"
             aria-hidden
           />
-          <div className="absolute left-1/2 top-0 h-40 w-[36rem] -translate-x-1/2 rounded-full bg-brand-600/30 blur-3xl" aria-hidden />
-          <h2 className="relative text-3xl font-semibold tracking-tight text-white">Your next event starts here</h2>
+          <div className="absolute left-1/2 top-0 h-40 w-[36rem] -translate-x-1/2 rounded-full bg-brand-500/25 blur-3xl" aria-hidden />
+          <h2 className="relative text-3xl font-semibold tracking-tight text-white">
+            Your next event <span className="font-serif text-[1.1em] font-normal italic tracking-normal">starts here</span>
+          </h2>
           <p className="relative mx-auto mt-3 max-w-lg text-zinc-400">Set up your organization in under a minute. It&apos;s free.</p>
           <div className="relative mt-7 flex justify-center gap-3">
             <ButtonLink href="/signup" size="lg" className="bg-white text-zinc-950 hover:bg-zinc-100">
@@ -222,7 +224,7 @@ function ProductPreview() {
               <p className="text-[11px] font-medium text-zinc-500">Registrations over time</p>
               <div className="mt-3 flex h-28 items-end gap-2">
                 {bars.map((h, i) => (
-                  <div key={i} className="flex-1 rounded-t bg-gradient-to-t from-brand-500 to-brand-300" style={{ height: `${h}%` }} />
+                  <div key={i} className="flex-1 rounded-t bg-gradient-to-t from-brand-600 to-sky-400" style={{ height: `${h}%` }} />
                 ))}
               </div>
             </div>
@@ -253,7 +255,7 @@ async function UpcomingEvents() {
       {events.map((e) => (
         <Link key={e.id} href={`/event/${e.slug}`} className="group">
           <Card className="h-full overflow-hidden transition duration-200 group-hover:-translate-y-0.5 group-hover:shadow-elevated">
-            <div className="relative aspect-[2/1] overflow-hidden bg-gradient-to-br from-brand-500 via-violet-500 to-fuchsia-400">
+            <div className="relative aspect-[2/1] overflow-hidden bg-gradient-to-br from-brand-500 via-sky-500 to-emerald-400">
               {e.bannerUrl && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={e.bannerUrl} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />

@@ -47,7 +47,7 @@ export async function sendRegistrationEmail(data: ConfirmationEmail) {
 
   const html = `
   <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#0f172a">
-    <h2 style="color:#4f46e5">You're registered! 🎉</h2>
+    <h2 style="color:#2563eb">You're registered! 🎉</h2>
     <p>Hi ${escapeHtml(data.name)},</p>
     <p>Your registration for <strong>${escapeHtml(data.event.name)}</strong> is confirmed.</p>
     <table style="border-collapse:collapse;width:100%;margin:16px 0">
@@ -56,7 +56,7 @@ export async function sendRegistrationEmail(data: ConfirmationEmail) {
       <tr><td style="padding:6px 0;color:#64748b">When</td><td>${formatDateTime(data.event.startAt)} IST</td></tr>
       <tr><td style="padding:6px 0;color:#64748b">Where</td><td>${escapeHtml(where)}</td></tr>
     </table>
-    <p><a href="${data.ticketUrl}" style="background:#4f46e5;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">View your ticket</a></p>
+    <p><a href="${data.ticketUrl}" style="background:#2563eb;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">View your ticket</a></p>
     <p style="color:#64748b;font-size:13px">Show the QR code on your ticket at the entrance.</p>
   </div>`;
 

@@ -25,7 +25,7 @@ async function Ticket({ slug, code, isNew }: { slug: string; code: string; isNew
   const reg = await getTicket(code);
   if (!reg || reg.event.slug !== slug) notFound();
   const qr = await ticketQrSvg(reg.code);
-  const color = reg.event.landingPage?.primaryColor ?? "#4f46e5";
+  const color = reg.event.landingPage?.primaryColor ?? "#2563eb";
   const answers = (reg.answers as AnswerSnapshot).filter((a) => a.type !== "FILE");
 
   return (

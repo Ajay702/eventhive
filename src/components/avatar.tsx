@@ -6,7 +6,7 @@ const TONES = [
   "from-amber-100 to-amber-200 text-amber-800",
   "from-rose-100 to-rose-200 text-rose-700",
   "from-sky-100 to-sky-200 text-sky-700",
-  "from-violet-100 to-violet-200 text-violet-700",
+  "from-teal-100 to-teal-200 text-teal-700",
 ];
 
 /** Initials in a soft colour picked from the name, so the same person always gets the same colour. */

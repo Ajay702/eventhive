@@ -4,6 +4,8 @@ A full-stack web app where **organizations** sign up, create events, design a **
 
 Built as the take-home assignment for Addon Shareware Private Limited.
 
+**▶ Demo video (3 min):** https://youtu.be/MN7JJvWfgG8
+
 ---
 
 ## Contents

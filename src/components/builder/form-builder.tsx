@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { Plus, Save, Trash2, X } from "lucide-react";
 import { api, ApiClientError } from "@/lib/client-api";
 import { CHOICE_TYPES, FIELD_TYPES, FIELD_TYPE_LABELS, fieldErrors, formFieldsSchema, type FieldType } from "@/lib/validation";
 import type { PublicField } from "@/lib/registration";
@@ -75,7 +77,7 @@ export function FormBuilder({ eventId, initialFields }: { eventId: string; initi
       const res = await api<{ fields: PublicField[] }>(`/api/events/${eventId}/form`, { method: "PUT", body: payload });
       setFields(res.fields); // replace temporary IDs with the saved ones
       setDirty(false);
-      setMessage({ tone: "success", text: "Registration form saved." });
+      toast.success("Registration form saved");
       router.refresh();
     } catch (err) {
       setMessage({ tone: "error", text: (err as ApiClientError).message });
@@ -90,6 +92,7 @@ export function FormBuilder({ eventId, initialFields }: { eventId: string; initi
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm text-slate-500">Drag or use arrows to reorder. Name and email are required for the confirmation email.</p>
           <Button onClick={save} loading={saving} disabled={!dirty && !saving}>
+            <Save aria-hidden />
             {dirty ? "Save form" : "Saved"}
           </Button>
         </div>
@@ -126,11 +129,11 @@ export function FormBuilder({ eventId, initialFields }: { eventId: string; initi
                   <button
                     type="button"
                     disabled={locked}
-                    className="rounded p-1 text-xs text-red-500 hover:bg-red-50 disabled:opacity-20"
+                    className="rounded-md p-1 text-slate-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-20 disabled:hover:bg-transparent"
                     aria-label="Remove field"
                     onClick={() => change(fields.filter((x) => x.id !== f.id))}
                   >
-                    🗑
+                    <Trash2 className="size-4" aria-hidden />
                   </button>
                 </div>
 
@@ -171,12 +174,12 @@ export function FormBuilder({ eventId, initialFields }: { eventId: string; initi
                             <div key={i} className="flex gap-2">
                               <Input value={o} onChange={(e) => updateField(f.id, { options: f.options.map((x, j) => (j === i ? e.target.value : x)) })} />
                               <Button type="button" variant="ghost" size="sm" aria-label="Remove option" onClick={() => updateField(f.id, { options: f.options.filter((_, j) => j !== i) })}>
-                                ✕
+                                <X aria-hidden />
                               </Button>
                             </div>
                           ))}
                           <Button type="button" variant="secondary" size="sm" onClick={() => updateField(f.id, { options: [...f.options, `Option ${f.options.length + 1}`] })}>
-                            ＋ Add option
+                            <Plus aria-hidden /> Add option
                           </Button>
                         </div>
                       </Field>
@@ -214,7 +217,7 @@ export function FormBuilder({ eventId, initialFields }: { eventId: string; initi
           <div className="flex flex-wrap gap-2">
             {FIELD_TYPES.map((t) => (
               <Button key={t} type="button" variant="secondary" size="sm" onClick={() => add(FIELD_TYPE_LABELS[t], t)}>
-                ＋ {FIELD_TYPE_LABELS[t]}
+                <Plus aria-hidden /> {FIELD_TYPE_LABELS[t]}
               </Button>
             ))}
           </div>
@@ -222,12 +225,12 @@ export function FormBuilder({ eventId, initialFields }: { eventId: string; initi
           <div className="flex flex-wrap gap-2">
             {PRESETS.filter((p) => !fields.some((f) => f.label === p.label)).map((p) => (
               <Button key={p.label} type="button" variant="ghost" size="sm" className="border border-dashed border-slate-300" onClick={() => add(p.label, p.type, p.options)}>
-                ＋ {p.label}
+                <Plus aria-hidden /> {p.label}
               </Button>
             ))}
             {!fields.some((f) => f.systemKey === "phone") && (
               <Button type="button" variant="ghost" size="sm" className="border border-dashed border-slate-300" onClick={() => change([...fields, { ...newField("Phone", "PHONE"), systemKey: "phone" }])}>
-                ＋ Phone
+                <Plus aria-hidden /> Phone
               </Button>
             )}
           </div>

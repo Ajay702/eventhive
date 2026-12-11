@@ -8,6 +8,7 @@ import { Alert, ButtonLink, Card, CardHeader, Skeleton, StatCard, cn } from "@/c
 import { EventActions } from "@/components/events/event-actions";
 import { RegistrationsChart } from "@/components/events/registrations-chart";
 import { CopyLink } from "@/components/copy-link";
+import { Armchair, BarChart3, CalendarDays, Check as CheckIcon, DoorOpen, ExternalLink, Eye, Globe, ListTodo, Ticket, Users } from "lucide-react";
 
 export default function EventOverviewPage({ params, searchParams }: PageProps<"/dashboard/events/[id]">) {
   return (
@@ -70,29 +71,35 @@ async function Overview({ id, justCreated }: { id: string; justCreated: boolean 
       {event.takenDown && <Alert>This event was taken down by the platform admin: {event.takedownReason}</Alert>}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Total registrations" value={totalRegistrations} />
-        <StatCard label="Seats remaining" value={availability.seatsLeft} hint={`of ${capacity} total capacity`} />
+        <StatCard label="Total registrations" value={totalRegistrations} icon={<Users />} />
+        <StatCard label="Seats remaining" value={availability.seatsLeft} hint={`of ${capacity} total capacity`} icon={<Armchair />} />
         <StatCard
           label="Registration status"
-          value={<span className={cn("text-lg", availability.open ? "text-emerald-600" : "text-amber-600")}>{availability.open ? "Open" : "Closed"}</span>}
+          value={
+            <span className={cn("inline-flex items-center gap-2 text-lg", availability.open ? "text-emerald-600" : "text-amber-600")}>
+              <span className={cn("size-2 rounded-full", availability.open ? "bg-emerald-500 shadow-[0_0_0_3px_rgb(16_185_129/0.15)]" : "bg-amber-500")} />
+              {availability.open ? "Open" : "Closed"}
+            </span>
+          }
           hint={availability.reason ?? "Accepting registrations"}
+          icon={<DoorOpen />}
         />
-        <StatCard label="Event date" value={<span className="text-lg">{formatDate(event.startAt)}</span>} hint={formatDateTime(event.startAt).split(", ").pop()} />
+        <StatCard label="Event date" value={<span className="text-lg">{formatDate(event.startAt)}</span>} hint={formatDateTime(event.startAt).split(", ").pop()} icon={<CalendarDays />} />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Card>
-            <CardHeader title="Publishing" description={event.status === "PUBLISHED" ? "Your page is live. Share the link below." : "Publish to make the page and form visible to everyone."} />
+            <CardHeader icon={<Globe />} title="Publishing" description={event.status === "PUBLISHED" ? "Your page is live. Share the link below." : "Publish to make the page and form visible to everyone."} />
             <div className="space-y-4 p-5">
               <CopyLink path={publicPath} />
               <div className="flex flex-wrap gap-2">
                 <ButtonLink href={`/dashboard/events/${id}/preview`} variant="secondary" size="sm">
-                  👁 Preview page
+                  <Eye aria-hidden /> Preview page
                 </ButtonLink>
                 {event.status === "PUBLISHED" && (
                   <ButtonLink href={publicPath} target="_blank" variant="secondary" size="sm">
-                    Open public page ↗
+                    Open public page <ExternalLink aria-hidden />
                   </ButtonLink>
                 )}
               </div>
@@ -101,12 +108,15 @@ async function Overview({ id, justCreated }: { id: string; justCreated: boolean 
           </Card>
 
           <Card>
-            <CardHeader title="Registrations over time" />
+            <CardHeader icon={<BarChart3 />} title="Registrations over time" />
             <div className="p-5">
               {chartData.length ? (
                 <RegistrationsChart data={chartData} />
               ) : (
-                <p className="py-10 text-center text-sm text-slate-500">The chart appears after the first registration.</p>
+                <div className="flex flex-col items-center py-10 text-center text-sm text-slate-500">
+                  <BarChart3 className="mb-2 size-5 text-slate-300" aria-hidden />
+                  The chart appears after the first registration.
+                </div>
               )}
             </div>
           </Card>
@@ -114,7 +124,7 @@ async function Overview({ id, justCreated }: { id: string; justCreated: boolean 
 
         <div className="space-y-6">
           <Card>
-            <CardHeader title="Setup checklist" />
+            <CardHeader icon={<ListTodo />} title="Setup checklist" description={`${checklist.filter((c) => c.done).length} of ${checklist.length} done`} />
             <ul className="space-y-1 p-3">
               {checklist.map((c) => (
                 <li key={c.label}>
@@ -134,8 +144,9 @@ async function Overview({ id, justCreated }: { id: string; justCreated: boolean 
 
           <Card>
             <CardHeader
+              icon={<Ticket />}
               title="By ticket category"
-              action={<Link href={`/dashboard/events/${id}/tickets`} className="text-sm text-brand-600 hover:underline">Edit</Link>}
+              action={<Link href={`/dashboard/events/${id}/tickets`} className="text-sm font-medium text-brand-600 hover:underline">Edit</Link>}
             />
             <ul className="space-y-4 p-5">
               {event.ticketCategories.map((c) => {
@@ -149,8 +160,8 @@ async function Overview({ id, justCreated }: { id: string; justCreated: boolean 
                         {registered} / {c.quantity}
                       </span>
                     </div>
-                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100">
-                      <div className="h-full rounded-full bg-brand-600" style={{ width: `${pct}%` }} />
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
+                      <div className="h-full rounded-full bg-gradient-to-r from-brand-500 to-violet-500" style={{ width: `${pct}%` }} />
                     </div>
                     <p className="mt-1 text-xs text-slate-500">{availability.perCategory[c.id] ?? 0} seats left</p>
                   </li>
@@ -166,8 +177,8 @@ async function Overview({ id, justCreated }: { id: string; justCreated: boolean 
 
 function Check({ done }: { done: boolean }) {
   return (
-    <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs", done ? "bg-emerald-500 text-white" : "border-2 border-slate-300")}>
-      {done ? "✓" : ""}
+    <span className={cn("flex size-5 shrink-0 items-center justify-center rounded-full", done ? "bg-emerald-500 text-white" : "border-[1.5px] border-dashed border-slate-300")}>
+      {done && <CheckIcon className="size-3" strokeWidth={3} aria-hidden />}
     </span>
   );
 }

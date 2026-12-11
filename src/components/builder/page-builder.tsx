@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { Eye, EyeOff, ExternalLink, Monitor, Plus, Save, Smartphone, Trash2, X } from "lucide-react";
 import { api, ApiClientError } from "@/lib/client-api";
 import { FONTS, SECTION_META, SECTION_TYPES, TEMPLATES, emptyContent, type SectionType } from "@/lib/sections";
 import { Alert, Button, ButtonLink, Card, Field, Input, Select, Textarea, cn } from "@/components/ui";
@@ -85,7 +87,7 @@ export function PageBuilder({
       });
       setSections(cleaned);
       setDirty(false);
-      setMessage({ tone: "success", text: "Landing page saved." });
+      toast.success("Landing page saved", { description: "The public page now shows your changes." });
       router.refresh();
     } catch (err) {
       setMessage({ tone: "error", text: (err as ApiClientError).message });
@@ -105,13 +107,14 @@ export function PageBuilder({
                 key={t}
                 type="button"
                 onClick={() => setTab(t)}
-                className={cn("rounded-md px-3 py-1.5 font-medium capitalize", tab === t ? "bg-white shadow-sm" : "text-slate-600")}
+                className={cn("rounded-md px-3 py-1.5 font-medium capitalize transition", tab === t ? "bg-white text-slate-950 shadow-xs" : "text-slate-600 hover:text-slate-900")}
               >
                 {t === "hero" ? "Header" : t}
               </button>
             ))}
           </div>
           <Button onClick={save} loading={saving} disabled={!dirty && !saving}>
+            <Save aria-hidden />
             {dirty ? "Save changes" : "Saved"}
           </Button>
         </div>
@@ -222,13 +225,13 @@ export function PageBuilder({
                   <div key={i} className="flex gap-2">
                     <Input value={h} onChange={(e) => update({ highlights: settings.highlights.map((x, j) => (j === i ? e.target.value : x)) })} />
                     <Button type="button" variant="ghost" size="sm" aria-label="Remove highlight" onClick={() => update({ highlights: settings.highlights.filter((_, j) => j !== i) })}>
-                      ✕
+                      <X aria-hidden />
                     </Button>
                   </div>
                 ))}
                 {settings.highlights.length < 12 && (
                   <Button type="button" variant="secondary" size="sm" onClick={() => update({ highlights: [...settings.highlights, ""] })}>
-                    ＋ Add highlight
+                    <Plus aria-hidden /> Add highlight
                   </Button>
                 )}
               </div>
@@ -238,7 +241,7 @@ export function PageBuilder({
 
         {tab === "sections" && (
           <div className="space-y-3">
-            <p className="text-sm text-slate-500">Drag ⋮⋮ or use the arrows to reorder. Click a section to edit its content.</p>
+            <p className="text-sm text-slate-500">Drag the handle or use the arrows to reorder. Click a section to edit its content.</p>
             <SortableList
               items={sections}
               onChange={updateSections}
@@ -253,20 +256,20 @@ export function PageBuilder({
                     <MoveButtons index={index} count={sections.length} onMove={(dir) => updateSections(moveItem(sections, index, dir))} />
                     <button
                       type="button"
-                      className="rounded p-1 text-xs text-slate-500 hover:bg-slate-100"
+                      className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
                       onClick={() => updateSection(s.id, { visible: !s.visible })}
                       aria-label={s.visible ? "Hide section" : "Show section"}
                       title={s.visible ? "Hide" : "Show"}
                     >
-                      {s.visible ? "👁" : "🚫"}
+                      {s.visible ? <Eye className="size-4" aria-hidden /> : <EyeOff className="size-4" aria-hidden />}
                     </button>
                     <button
                       type="button"
-                      className="rounded p-1 text-xs text-red-500 hover:bg-red-50"
+                      className="rounded-md p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
                       aria-label="Delete section"
                       onClick={() => window.confirm(`Remove the "${s.title}" section?`) && updateSections(sections.filter((x) => x.id !== s.id))}
                     >
-                      🗑
+                      <Trash2 className="size-4" aria-hidden />
                     </button>
                   </div>
                   {openId === s.id && (
@@ -286,7 +289,7 @@ export function PageBuilder({
               <div className="flex flex-wrap gap-2">
                 {SECTION_TYPES.map((type) => (
                   <Button key={type} type="button" variant="secondary" size="sm" onClick={() => addSection(type)} title={SECTION_META[type].description}>
-                    ＋ {SECTION_META[type].label}
+                    <Plus aria-hidden /> {SECTION_META[type].label}
                   </Button>
                 ))}
               </div>
@@ -304,13 +307,14 @@ export function PageBuilder({
           <div className="flex items-center gap-2">
             <div className="flex rounded-lg bg-slate-100 p-1 text-xs">
               {(["desktop", "mobile"] as const).map((d) => (
-                <button key={d} type="button" onClick={() => setDevice(d)} className={cn("rounded-md px-3 py-1 capitalize", device === d ? "bg-white shadow-sm" : "text-slate-600")}>
-                  {d === "desktop" ? "🖥 Desktop" : "📱 Mobile"}
+                <button key={d} type="button" onClick={() => setDevice(d)} className={cn("inline-flex items-center gap-1.5 rounded-md px-3 py-1 capitalize", device === d ? "bg-white shadow-xs" : "text-slate-600")}>
+                  {d === "desktop" ? <Monitor className="size-3.5" aria-hidden /> : <Smartphone className="size-3.5" aria-hidden />}
+                  {d === "desktop" ? "Desktop" : "Mobile"}
                 </button>
               ))}
             </div>
             <ButtonLink href={`/dashboard/events/${eventId}/preview`} target="_blank" variant="secondary" size="sm">
-              Full preview ↗
+              Full preview <ExternalLink aria-hidden />
             </ButtonLink>
           </div>
         </div>

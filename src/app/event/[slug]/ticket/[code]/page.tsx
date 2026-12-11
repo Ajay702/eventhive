@@ -1,10 +1,11 @@
+import { CircleCheck, Download } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getTicket, ticketQrSvg } from "@/lib/ticket";
 import { formatDate, formatTime } from "@/lib/dates";
 import type { AnswerSnapshot } from "@/lib/registration";
-import { Skeleton } from "@/components/ui";
+import { Skeleton, buttonClass } from "@/components/ui";
 import { PrintButton } from "@/components/print-button";
 
 // Confirmation page + ticket. Reachable by anyone who has the (unguessable) registration code.
@@ -31,8 +32,8 @@ async function Ticket({ slug, code, isNew }: { slug: string; code: string; isNew
     <div className="mx-auto max-w-xl">
       {isNew && (
         <div className="no-print mb-6 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-2xl">✓</div>
-          <h1 className="mt-3 text-2xl font-bold">You&apos;re registered!</h1>
+          <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/60"><CircleCheck className="size-7" aria-hidden /></div>
+          <h1 className="mt-4 text-2xl font-semibold tracking-tight">You&apos;re registered!</h1>
           <p className="mt-1 text-slate-600">
             A confirmation email was sent to <strong>{reg.email}</strong>. Keep this ticket handy.
           </p>
@@ -97,11 +98,11 @@ async function Ticket({ slug, code, isNew }: { slug: string; code: string; isNew
       </div>
 
       <div className="no-print mt-6 flex flex-wrap justify-center gap-3">
-        <a href={`/api/tickets/${reg.code}`} className="inline-flex h-10 items-center rounded-lg bg-slate-900 px-4 text-sm font-medium text-white hover:bg-slate-800">
-          ⬇ Download ticket
+        <a href={`/api/tickets/${reg.code}`} className={buttonClass({}, "bg-zinc-950 hover:bg-zinc-800")}>
+          <Download aria-hidden /> Download ticket
         </a>
         <PrintButton />
-        <Link href={`/event/${slug}`} className="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium hover:bg-slate-50">
+        <Link href={`/event/${slug}`} className={buttonClass({ variant: "ghost" })}>
           Back to event
         </Link>
       </div>

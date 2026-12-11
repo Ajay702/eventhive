@@ -1,5 +1,7 @@
 "use client";
 
+import { Check, Lock } from "lucide-react";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { api, ApiClientError, uploadFile } from "@/lib/client-api";
@@ -89,7 +91,7 @@ export function RegistrationForm({
   if (!availability.open) {
     return (
       <div className="rounded-2xl bg-white p-6 text-center text-slate-900 shadow-lg ring-1 ring-black/5">
-        <div className="text-3xl">🔒</div>
+        <div className="mx-auto flex size-11 items-center justify-center rounded-xl bg-slate-100 text-slate-500"><Lock className="size-5" aria-hidden /></div>
         <h3 className="mt-2 text-lg font-bold">Registration unavailable</h3>
         <p className="mt-1 text-sm text-slate-600">{availability.reason}</p>
       </div>
@@ -279,7 +281,7 @@ function FieldInput({
             }}
           />
           {uploading && <Spinner className="h-4 w-4" />}
-          {str.startsWith("/api/files/") && <span className="text-xs text-emerald-600">Uploaded ✓</span>}
+          {str.startsWith("/api/files/") && <span className="inline-flex items-center gap-1 text-xs text-emerald-600"><Check className="size-3" aria-hidden /> Uploaded</span>}
         </div>
       );
       break;

@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import type { SectionType } from "@/lib/sections";
 import { Button, Field, Input, Textarea } from "@/components/ui";
 import { ImageUpload } from "@/components/image-upload";
@@ -119,16 +120,16 @@ export function SectionContentEditor({ type, content, onChange }: { type: Sectio
       {items.map((item, i) => (
         <div key={i} className="space-y-3 rounded-lg border border-slate-200 bg-slate-50/60 p-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase text-slate-500">
+            <span className="text-xs font-medium text-slate-500">
               {list.itemLabel} {i + 1}
             </span>
             <div className="flex gap-1 text-sm">
-              <button type="button" disabled={i === 0} className="px-1 text-slate-500 disabled:opacity-30" aria-label="Move up"
-                onClick={() => setItems(items.map((x, j) => (j === i - 1 ? items[i] : j === i ? items[i - 1] : x)))}>↑</button>
-              <button type="button" disabled={i === items.length - 1} className="px-1 text-slate-500 disabled:opacity-30" aria-label="Move down"
-                onClick={() => setItems(items.map((x, j) => (j === i + 1 ? items[i] : j === i ? items[i + 1] : x)))}>↓</button>
-              <button type="button" className="px-1 text-red-600" onClick={() => setItems(items.filter((_, j) => j !== i))}>
-                Remove
+              <button type="button" disabled={i === 0} className="rounded-md p-1 text-slate-400 hover:bg-white hover:text-slate-700 disabled:opacity-30" aria-label="Move up"
+                onClick={() => setItems(items.map((x, j) => (j === i - 1 ? items[i] : j === i ? items[i - 1] : x)))}><ArrowUp className="size-3.5" aria-hidden /></button>
+              <button type="button" disabled={i === items.length - 1} className="rounded-md p-1 text-slate-400 hover:bg-white hover:text-slate-700 disabled:opacity-30" aria-label="Move down"
+                onClick={() => setItems(items.map((x, j) => (j === i + 1 ? items[i] : j === i ? items[i + 1] : x)))}><ArrowDown className="size-3.5" aria-hidden /></button>
+              <button type="button" className="rounded-md p-1 text-slate-400 hover:bg-red-50 hover:text-red-600" aria-label="Remove" onClick={() => setItems(items.filter((_, j) => j !== i))}>
+                <Trash2 className="size-3.5" aria-hidden />
               </button>
             </div>
           </div>
@@ -144,7 +145,7 @@ export function SectionContentEditor({ type, content, onChange }: { type: Sectio
         </div>
       ))}
       <Button type="button" variant="secondary" size="sm" onClick={() => setItems([...items, {}])}>
-        ＋ Add {list.itemLabel}
+        <Plus aria-hidden /> Add {list.itemLabel}
       </Button>
     </div>
   );

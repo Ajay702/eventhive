@@ -1,3 +1,4 @@
+import { Eye } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { prisma } from "@/lib/db";
@@ -31,7 +32,7 @@ export default function PreviewPage({ params }: PageProps<"/dashboard/events/[id
               {...props}
               banner={
                 <div className="flex flex-wrap items-center justify-center gap-3 bg-amber-100 px-4 py-2 text-sm text-amber-900">
-                  👁 Preview of the saved page{event.status !== "PUBLISHED" && " — not published yet"}.
+                  <Eye className="size-4" aria-hidden /> Preview of the saved page{event.status !== "PUBLISHED" && " — not published yet"}.
                   <Link href={`/dashboard/events/${id}/page-builder`} className="font-semibold underline">
                     Back to builder
                   </Link>

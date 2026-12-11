@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "./ui";
+import { LogOut } from "lucide-react";
+import { Button, cn } from "./ui";
 
-export function LogoutButton({ redirectTo = "/login" }: { redirectTo?: string }) {
+export function LogoutButton({ redirectTo = "/login", className }: { redirectTo?: string; className?: string }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   return (
@@ -12,6 +13,7 @@ export function LogoutButton({ redirectTo = "/login" }: { redirectTo?: string })
       variant="ghost"
       size="sm"
       loading={loading}
+      className={cn("text-zinc-600", className)}
       onClick={async () => {
         setLoading(true);
         await fetch("/api/auth/logout", { method: "POST" });
@@ -19,6 +21,7 @@ export function LogoutButton({ redirectTo = "/login" }: { redirectTo?: string })
         router.refresh();
       }}
     >
+      {!loading && <LogOut aria-hidden />}
       Log out
     </Button>
   );

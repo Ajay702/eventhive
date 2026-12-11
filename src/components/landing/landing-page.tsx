@@ -1,3 +1,4 @@
+import { CalendarDays, ExternalLink, Mail, MapPin, MonitorPlay, Phone, Plus, Sparkles, Tag } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { fontCss } from "@/lib/sections";
 import { formatDate, formatTime } from "@/lib/dates";
@@ -91,9 +92,16 @@ function EventFacts({ event, light }: { event: LandingEvent; light?: boolean }) 
   const chip = cn("inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm", light ? "bg-white/15 text-white backdrop-blur" : "bg-black/5");
   return (
     <div className="flex flex-wrap gap-2">
-      <span className={chip}>📅 {when}</span>
-      <span className={chip}>{event.mode === "ONLINE" ? "💻 Online event" : `📍 ${event.venue ?? ""}`}</span>
-      <span className={chip}>🏷️ {event.category}</span>
+      <span className={chip}>
+        <CalendarDays className="size-4 opacity-70" aria-hidden /> {when}
+      </span>
+      <span className={chip}>
+        {event.mode === "ONLINE" ? <MonitorPlay className="size-4 opacity-70" aria-hidden /> : <MapPin className="size-4 opacity-70" aria-hidden />}
+        {event.mode === "ONLINE" ? "Online event" : event.venue ?? ""}
+      </span>
+      <span className={chip}>
+        <Tag className="size-4 opacity-70" aria-hidden /> {event.category}
+      </span>
     </div>
   );
 }
@@ -189,7 +197,7 @@ function Highlights({ items, template }: { items: string[]; template: LandingSet
           style={{ background: "color-mix(in srgb, var(--lp-accent) 12%, transparent)" }}
         >
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white" style={{ background: "var(--lp-accent)" }}>
-            ★
+            <Sparkles className="size-3.5" aria-hidden />
           </span>
           {h}
         </div>
@@ -343,16 +351,20 @@ function SectionView({ section, event, template }: { section: LandingSection; ev
     case "VENUE": {
       const address = c.address || event.venue;
       if (event.mode === "ONLINE" && !address) {
-        return shell(<p className="text-lg opacity-85">💻 This is an online event. The joining link is shared in your confirmation email.</p>);
+        return shell(<p className="flex items-center gap-2 text-lg opacity-85"><MonitorPlay className="size-5" aria-hidden /> This is an online event. The joining link is shared in your confirmation email.</p>);
       }
       const mapUrl = c.mapUrl || (address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}` : null);
       return shell(
         <div className={cn(card, "space-y-3")} style={cardStyle}>
-          {address && <p className="text-lg font-medium">📍 {address}</p>}
+          {address && (
+            <p className="flex items-start gap-2 text-lg font-medium">
+              <MapPin className="mt-1 size-5 shrink-0" style={{ color: "var(--lp-primary)" }} aria-hidden /> {address}
+            </p>
+          )}
           {c.directions && <p className="opacity-80">{c.directions}</p>}
           {mapUrl && (
-            <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="inline-block font-semibold underline" style={{ color: "var(--lp-primary)" }}>
-              Open in Google Maps ↗
+            <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline-offset-4 hover:underline" style={{ color: "var(--lp-primary)" }}>
+              Open in Google Maps <ExternalLink className="size-4" aria-hidden />
             </a>
           )}
         </div>,
@@ -368,7 +380,7 @@ function SectionView({ section, event, template }: { section: LandingSection; ev
             <details key={i} className={cn(card, "group")} style={cardStyle}>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
                 {f.question}
-                <span className="text-xl transition group-open:rotate-45" style={{ color: "var(--lp-primary)" }}>+</span>
+                <Plus className="size-5 shrink-0 transition group-open:rotate-45" style={{ color: "var(--lp-primary)" }} aria-hidden />
               </summary>
               <p className="mt-3 whitespace-pre-line opacity-80">{f.answer}</p>
             </details>
@@ -384,13 +396,13 @@ function SectionView({ section, event, template }: { section: LandingSection; ev
         <div className={cn(card, "space-y-2")} style={cardStyle}>
           <p className="font-semibold">{event.organizerName}</p>
           {email && (
-            <p>
-              ✉️ <a href={`mailto:${email}`} className="underline">{email}</a>
+            <p className="flex items-center gap-2">
+              <Mail className="size-4 opacity-60" aria-hidden /> <a href={`mailto:${email}`} className="underline">{email}</a>
             </p>
           )}
           {phone && (
-            <p>
-              📞 <a href={`tel:${phone}`} className="underline">{phone}</a>
+            <p className="flex items-center gap-2">
+              <Phone className="size-4 opacity-60" aria-hidden /> <a href={`tel:${phone}`} className="underline">{phone}</a>
             </p>
           )}
           {c.note && <p className="pt-2 opacity-75">{c.note}</p>}

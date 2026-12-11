@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display, Poppins, Space_Grotesk } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 // All four fonts are offered in the landing page builder; each is exposed as a CSS variable.
@@ -17,9 +20,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${poppins.variable} ${playfair.variable} ${grotesk.variable} h-full antialiased`}
+      className={`${GeistSans.variable} ${GeistMono.variable} ${inter.variable} ${poppins.variable} ${playfair.variable} ${grotesk.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        {children}
+        <Toaster position="bottom-right" richColors closeButton toastOptions={{ className: "font-sans" }} />
+      </body>
     </html>
   );
 }

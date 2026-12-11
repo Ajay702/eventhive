@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { CalendarClock, Plus, Save, Ticket } from "lucide-react";
 import { api, ApiClientError } from "@/lib/client-api";
 import { combineDateTime } from "@/lib/dates";
 import { fieldErrors, ticketsSchema } from "@/lib/validation";
@@ -54,7 +56,7 @@ export function TicketsEditor({
     setSaving(true);
     try {
       await api(`/api/events/${eventId}/tickets`, { method: "PUT", body });
-      setMessage({ tone: "success", text: "Tickets and capacity saved." });
+      toast.success("Tickets and capacity saved");
       router.refresh();
     } catch (err) {
       const e = err as ApiClientError;
@@ -70,7 +72,7 @@ export function TicketsEditor({
       {message && <Alert tone={message.tone}>{message.text}</Alert>}
 
       <Card>
-        <CardHeader title="Ticket categories" description="All tickets are free. Each category has its own seat limit." />
+        <CardHeader icon={<Ticket />} title="Ticket categories" description="All tickets are free. Each category has its own seat limit." />
         <div className="space-y-3 p-5">
           {categories.map((c, i) => (
             <div key={c.key} className="grid gap-3 rounded-lg border border-slate-200 p-4 sm:grid-cols-[1fr_1.5fr_120px_auto] sm:items-end">
@@ -102,13 +104,13 @@ export function TicketsEditor({
             size="sm"
             onClick={() => setCategories([...categories, { key: crypto.randomUUID(), name: "", description: "", quantity: "50", registered: 0 }])}
           >
-            ＋ Add ticket category
+            <Plus aria-hidden /> Add ticket category
           </Button>
         </div>
       </Card>
 
       <Card>
-        <CardHeader title="Capacity & registration window" description="Registrations stop automatically when seats run out or the window closes." />
+        <CardHeader icon={<CalendarClock />} title="Capacity & registration window" description="Registrations stop automatically when seats run out or the window closes." />
         <div className="grid gap-5 p-5 sm:grid-cols-2">
           <Field
             label="Maximum registrations for the event"
@@ -135,7 +137,7 @@ export function TicketsEditor({
 
       <div className="flex justify-end">
         <Button onClick={save} loading={saving}>
-          Save tickets
+          <Save aria-hidden /> Save tickets
         </Button>
       </div>
     </div>

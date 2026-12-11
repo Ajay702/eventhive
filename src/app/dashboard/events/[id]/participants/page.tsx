@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight, Download, Filter, Search, UserRoundPlus, X } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { prisma } from "@/lib/db";
@@ -5,7 +6,7 @@ import { loadOwnedEvent } from "@/lib/page-data";
 import { participantWhere, readFilters } from "@/lib/participants";
 import { formatDateTime } from "@/lib/dates";
 import type { AnswerSnapshot } from "@/lib/registration";
-import { Button, ButtonLink, Card, EmptyState, Input, Select, Skeleton } from "@/components/ui";
+import { Button, ButtonLink, Card, EmptyState, Input, Select, Skeleton, buttonClass } from "@/components/ui";
 import { ParticipantRow } from "@/components/events/participant-row";
 
 const PAGE_SIZE = 25;
@@ -52,7 +53,7 @@ async function Participants({ id, searchParams }: { id: string; searchParams: Re
   if (total === 0) {
     return (
       <EmptyState
-        icon="🙋"
+        icon={<UserRoundPlus />}
         title="No participants yet"
         description="Once people register on your public page they will show up here."
         action={<ButtonLink href={`/dashboard/events/${id}`}>Go to publishing</ButtonLink>}
@@ -65,7 +66,10 @@ async function Participants({ id, searchParams }: { id: string; searchParams: Re
       {/* Plain GET form: filters live in the URL, so they survive reloads and can be shared */}
       <Card className="p-4">
         <form className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto]" method="get">
-          <Input name="q" defaultValue={filters.q} placeholder="Search name, email, phone or ID" aria-label="Search participants" />
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
+            <Input name="q" defaultValue={filters.q} placeholder="Search name, email, phone or ID" aria-label="Search participants" className="pl-9" />
+          </div>
           <Select name="category" defaultValue={filters.category ?? ""} aria-label="Ticket category">
             <option value="">All tickets</option>
             {categories.map((c) => (
@@ -77,10 +81,12 @@ async function Participants({ id, searchParams }: { id: string; searchParams: Re
           <Input type="date" name="from" defaultValue={filters.from} aria-label="Registered from" title="Registered from" />
           <Input type="date" name="to" defaultValue={filters.to} aria-label="Registered to" title="Registered to" />
           <div className="flex gap-2">
-            <Button type="submit">Filter</Button>
+            <Button type="submit">
+              <Filter aria-hidden /> Filter
+            </Button>
             {hasFilters && (
               <ButtonLink href="?" variant="ghost">
-                Clear
+                <X aria-hidden /> Clear
               </ButtonLink>
             )}
           </div>
@@ -91,8 +97,8 @@ async function Participants({ id, searchParams }: { id: string; searchParams: Re
         <p className="text-sm text-slate-600">
           Showing <strong>{filteredCount}</strong> of {total} participants{hasFilters && " (filtered)"}
         </p>
-        <a href={exportHref} className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium shadow-sm hover:bg-slate-50">
-          ⬇ Export CSV
+        <a href={exportHref} className={buttonClass({ variant: "secondary", size: "sm" })}>
+          <Download aria-hidden /> Export CSV
         </a>
       </div>
 
@@ -102,7 +108,7 @@ async function Participants({ id, searchParams }: { id: string; searchParams: Re
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+              <thead className="border-b border-slate-200 bg-slate-50/70 text-left text-xs text-slate-500">
                 <tr>
                   <th className="px-5 py-3 font-medium">Name</th>
                   <th className="px-5 py-3 font-medium">Contact</th>
@@ -135,11 +141,11 @@ async function Participants({ id, searchParams }: { id: string; searchParams: Re
 
       {pages > 1 && (
         <nav className="flex items-center justify-center gap-2 text-sm" aria-label="Pagination">
-          {page > 1 && <Link href={pageHref(page - 1)} className="rounded-lg border bg-white px-3 py-1.5 hover:bg-slate-50">← Prev</Link>}
+          {page > 1 && <Link href={pageHref(page - 1)} className={buttonClass({ variant: "secondary", size: "sm" })}><ChevronLeft aria-hidden /> Prev</Link>}
           <span className="text-slate-500">
             Page {page} of {pages}
           </span>
-          {page < pages && <Link href={pageHref(page + 1)} className="rounded-lg border bg-white px-3 py-1.5 hover:bg-slate-50">Next →</Link>}
+          {page < pages && <Link href={pageHref(page + 1)} className={buttonClass({ variant: "secondary", size: "sm" })}>Next <ChevronRight aria-hidden /></Link>}
         </nav>
       )}
     </div>

@@ -1,3 +1,4 @@
+import { ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -97,7 +98,7 @@ async function AdminDashboard() {
                   <td className="px-5 py-3">
                     {e.status === "PUBLISHED" && !e.takenDown ? (
                       <Link href={`/event/${e.slug}`} target="_blank" className="font-medium hover:text-brand-700">
-                        {e.name} ↗
+                        {e.name} <ExternalLink className="inline size-3.5 text-slate-400" aria-hidden />
                       </Link>
                     ) : (
                       <span className="font-medium">{e.name}</span>

@@ -1,73 +1,234 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
+import {
+  ArrowRight,
+  CalendarDays,
+  Check,
+  LayoutTemplate,
+  ListChecks,
+  MapPin,
+  QrCode,
+  ShieldCheck,
+  Sparkles,
+  Ticket,
+  Users,
+} from "lucide-react";
 import { prisma } from "@/lib/db";
 import { formatDate } from "@/lib/dates";
 import { Logo } from "@/components/logo";
 import { ButtonLink, Card, Skeleton } from "@/components/ui";
 
 const FEATURES = [
-  { icon: "🎨", title: "No-code landing pages", text: "Pick a template, add sections, reorder by drag-and-drop, set colours and fonts." },
-  { icon: "📝", title: "Custom registration forms", text: "Choose exactly what to collect: text, dropdowns, checkboxes, dates, files and more." },
-  { icon: "🎟️", title: "Tickets & capacity", text: "Multiple free ticket categories with seat limits and registration windows." },
-  { icon: "📊", title: "Participant dashboard", text: "Search, filter and export registrations to CSV. Track sign-ups over time." },
+  { icon: LayoutTemplate, title: "No-code landing pages", text: "Three templates, drag-and-drop sections, your colours and fonts, with a live desktop and mobile preview." },
+  { icon: ListChecks, title: "Custom registration forms", text: "Text, dropdowns, checkboxes, dates, numbers and file uploads, each with its own validation rules." },
+  { icon: Ticket, title: "Tickets & capacity", text: "Free ticket categories with seat limits, an overall cap and a registration window." },
+  { icon: Users, title: "Participant management", text: "Search, filter and inspect every registration, then export the list to CSV." },
+  { icon: QrCode, title: "QR tickets & email", text: "Each participant gets a unique registration ID, a QR ticket and a confirmation email." },
+  { icon: ShieldCheck, title: "Safe by default", text: "Hashed passwords, server-side access checks and no overbooking, even under load." },
+];
+
+const STEPS = [
+  { title: "Create the event", text: "Name, date, venue or meeting link, organizer details and media in a four-step wizard." },
+  { title: "Design and publish", text: "Build the landing page and form, set ticket types, then publish one shareable link." },
+  { title: "Manage registrations", text: "Watch sign-ups come in, search participants, and export them whenever you need." },
 ];
 
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-white">
-      <header className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Logo />
-        <nav className="flex items-center gap-2">
-          <ButtonLink href="/login" variant="ghost" size="sm">
-            Log in
-          </ButtonLink>
-          <ButtonLink href="/signup" size="sm">
-            Get started
-          </ButtonLink>
-        </nav>
+      <header className="sticky top-0 z-30 border-b border-zinc-100 bg-white/80 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <Logo />
+          <nav className="flex items-center gap-1">
+            <a href="#features" className="hidden rounded-md px-3 py-1.5 text-sm text-zinc-600 hover:text-zinc-950 sm:block">
+              Features
+            </a>
+            <a href="#events" className="hidden rounded-md px-3 py-1.5 text-sm text-zinc-600 hover:text-zinc-950 sm:block">
+              Events
+            </a>
+            <ButtonLink href="/login" variant="ghost" size="sm">
+              Log in
+            </ButtonLink>
+            <ButtonLink href="/signup" size="sm">
+              Get started
+            </ButtonLink>
+          </nav>
+        </div>
       </header>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 text-center sm:px-6 sm:pt-20">
-        <p className="mx-auto w-fit rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700">Free event registration platform</p>
-        <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
-          Launch your event page in <span className="text-brand-600">minutes</span>
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-600">
-          Create the event, design a beautiful landing page, build the registration form and share one link. Manage every participant from a single dashboard.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <ButtonLink href="/signup" size="lg">
-            Register your organization
-          </ButtonLink>
-          <ButtonLink href="#events" size="lg" variant="secondary">
-            Browse events
-          </ButtonLink>
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_70%)]" aria-hidden />
+        <div
+          className="absolute left-1/2 top-[-12rem] h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-200/60 via-fuchsia-200/40 to-amber-100/50 blur-3xl"
+          aria-hidden
+        />
+        <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 text-center sm:px-6 sm:pt-24">
+          <Link
+            href="/signup"
+            className="mx-auto inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/80 py-1 pl-1 pr-3 text-xs font-medium text-zinc-700 shadow-xs backdrop-blur transition hover:border-zinc-300"
+          >
+            <span className="inline-flex items-center gap-1 rounded-full bg-brand-600 px-2 py-0.5 text-white">
+              <Sparkles className="size-3" aria-hidden /> Free
+            </span>
+            Event registration for clubs, colleges and communities
+            <ArrowRight className="size-3.5 text-zinc-400" aria-hidden />
+          </Link>
+          <h1 className="mx-auto mt-6 max-w-3xl text-balance text-4xl font-semibold tracking-tight text-zinc-950 sm:text-6xl">
+            Launch your event page{" "}
+            <span className="bg-gradient-to-r from-brand-600 via-violet-600 to-fuchsia-500 bg-clip-text text-transparent">in minutes</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-pretty text-lg text-zinc-600">
+            Create the event, design a beautiful landing page, build the registration form and share one link. Manage every participant from a single dashboard.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <ButtonLink href="/signup" size="lg">
+              Register your organization <ArrowRight aria-hidden />
+            </ButtonLink>
+            <ButtonLink href="#events" size="lg" variant="secondary">
+              Browse events
+            </ButtonLink>
+          </div>
+          <p className="mt-4 flex items-center justify-center gap-4 text-xs text-zinc-500">
+            {["No credit card", "Unlimited events", "CSV export"].map((t) => (
+              <span key={t} className="inline-flex items-center gap-1">
+                <Check className="size-3.5 text-emerald-600" aria-hidden /> {t}
+              </span>
+            ))}
+          </p>
+
+          <ProductPreview />
         </div>
       </section>
 
-      <section className="bg-slate-50 py-16">
-        <div className="mx-auto grid max-w-6xl gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-          {FEATURES.map((f) => (
-            <Card key={f.title} className="p-6">
-              <div className="text-2xl">{f.icon}</div>
-              <h3 className="mt-3 font-semibold">{f.title}</h3>
-              <p className="mt-1 text-sm text-slate-600">{f.text}</p>
-            </Card>
-          ))}
+      {/* Features */}
+      <section id="features" className="border-t border-zinc-100 bg-zinc-50/60 py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <p className="text-sm font-medium text-brand-600">Everything in one place</p>
+          <h2 className="mt-2 max-w-xl text-3xl font-semibold tracking-tight text-zinc-950">From first idea to a full room</h2>
+          <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURES.map((f) => (
+              <div key={f.title} className="bg-white p-6">
+                <span className="flex size-9 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-brand-600 shadow-xs">
+                  <f.icon className="size-[18px]" aria-hidden />
+                </span>
+                <h3 className="mt-4 font-semibold tracking-tight text-zinc-950">{f.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{f.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-16 grid gap-6 md:grid-cols-3">
+            {STEPS.map((s, i) => (
+              <div key={s.title} className="relative">
+                <span className="font-mono text-xs font-medium text-zinc-400">0{i + 1}</span>
+                <h3 className="mt-2 font-semibold tracking-tight text-zinc-950">{s.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{s.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section id="events" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="text-2xl font-semibold tracking-tight">Upcoming events</h2>
-        <Suspense fallback={<div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-64" />)}</div>}>
+      {/* Public events */}
+      <section id="events" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-sm font-medium text-brand-600">Happening soon</p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-zinc-950">Upcoming events</h2>
+          </div>
+        </div>
+        <Suspense
+          fallback={
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {[0, 1, 2].map((i) => (
+                <Skeleton key={i} className="h-72 rounded-xl" />
+              ))}
+            </div>
+          }
+        >
           <UpcomingEvents />
         </Suspense>
       </section>
 
-      <footer className="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
-        EventHive · <Link href="/admin/login" className="hover:underline">Admin</Link>
+      {/* CTA */}
+      <section className="px-4 pb-20 sm:px-6">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-zinc-950 px-8 py-14 text-center">
+          <div
+            className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/60 to-transparent"
+            aria-hidden
+          />
+          <div className="absolute left-1/2 top-0 h-40 w-[36rem] -translate-x-1/2 rounded-full bg-brand-600/30 blur-3xl" aria-hidden />
+          <h2 className="relative text-3xl font-semibold tracking-tight text-white">Your next event starts here</h2>
+          <p className="relative mx-auto mt-3 max-w-lg text-zinc-400">Set up your organization in under a minute. It&apos;s free.</p>
+          <div className="relative mt-7 flex justify-center gap-3">
+            <ButtonLink href="/signup" size="lg" className="bg-white text-zinc-950 hover:bg-zinc-100">
+              Get started <ArrowRight aria-hidden />
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-zinc-100">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-8 text-sm text-zinc-500 sm:px-6">
+          <Logo />
+          <div className="flex gap-5">
+            <Link href="/login" className="hover:text-zinc-900">Organizer login</Link>
+            <Link href="/admin/login" className="hover:text-zinc-900">Admin</Link>
+          </div>
+        </div>
       </footer>
+    </div>
+  );
+}
+
+/** A static, stylized picture of the dashboard, drawn with HTML (no screenshot to go stale). */
+function ProductPreview() {
+  const bars = [28, 42, 35, 58, 49, 72, 64, 86, 78, 95];
+  return (
+    <div className="relative mx-auto mt-16 max-w-5xl">
+      <div className="absolute -inset-4 rounded-[28px] bg-gradient-to-b from-brand-100/70 to-transparent blur-2xl" aria-hidden />
+      <div className="relative overflow-hidden rounded-2xl border border-zinc-200 bg-white text-left shadow-elevated" aria-hidden>
+        <div className="flex items-center gap-1.5 border-b border-zinc-100 bg-zinc-50 px-4 py-2.5">
+          <span className="size-2.5 rounded-full bg-zinc-300" />
+          <span className="size-2.5 rounded-full bg-zinc-300" />
+          <span className="size-2.5 rounded-full bg-zinc-300" />
+          <span className="mx-auto rounded-md border border-zinc-200 bg-white px-3 py-0.5 font-mono text-[11px] text-zinc-500">eventhive.app/dashboard</span>
+        </div>
+        <div className="grid grid-cols-[180px_1fr] max-sm:grid-cols-1">
+          <div className="space-y-1 border-r border-zinc-100 p-3 max-sm:hidden">
+            {["Overview", "Events", "Participants", "Landing page", "Tickets"].map((t, i) => (
+              <div key={t} className={`rounded-md px-2.5 py-1.5 text-xs ${i === 0 ? "bg-zinc-100 font-medium text-zinc-900" : "text-zinc-500"}`}>
+                {t}
+              </div>
+            ))}
+          </div>
+          <div className="p-5">
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                ["Registrations", "1,284", "+18%"],
+                ["Active events", "6", "+2"],
+                ["Seats left", "316", "of 1,600"],
+              ].map(([l, v, h]) => (
+                <div key={l} className="rounded-lg border border-zinc-200 p-3">
+                  <p className="text-[11px] text-zinc-500">{l}</p>
+                  <p className="mt-1 text-xl font-semibold tracking-tight">{v}</p>
+                  <p className="text-[11px] text-emerald-600">{h}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-3 rounded-lg border border-zinc-200 p-3">
+              <p className="text-[11px] font-medium text-zinc-500">Registrations over time</p>
+              <div className="mt-3 flex h-28 items-end gap-2">
+                {bars.map((h, i) => (
+                  <div key={i} className="flex-1 rounded-t bg-gradient-to-t from-brand-500 to-brand-300" style={{ height: `${h}%` }} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -80,25 +241,36 @@ async function UpcomingEvents() {
     take: 9,
     include: { organization: { select: { name: true } } },
   });
-  if (events.length === 0) return <p className="mt-6 text-slate-500">No public events right now — check back soon.</p>;
+  if (events.length === 0) {
+    return (
+      <div className="mt-8 rounded-xl border border-dashed border-zinc-300 p-10 text-center text-sm text-zinc-500">
+        No public events right now. Check back soon.
+      </div>
+    );
+  }
   return (
-    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {events.map((e) => (
         <Link key={e.id} href={`/event/${e.slug}`} className="group">
-          <Card className="overflow-hidden transition group-hover:shadow-md">
-            <div className="aspect-[3/1] bg-gradient-to-br from-brand-500 to-amber-400">
+          <Card className="h-full overflow-hidden transition duration-200 group-hover:-translate-y-0.5 group-hover:shadow-elevated">
+            <div className="relative aspect-[2/1] overflow-hidden bg-gradient-to-br from-brand-500 via-violet-500 to-fuchsia-400">
               {e.bannerUrl && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={e.bannerUrl} alt="" className="h-full w-full object-cover" />
+                <img src={e.bannerUrl} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
               )}
+              <span className="absolute left-3 top-3 rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-medium text-zinc-800 shadow-xs backdrop-blur">
+                {e.category}
+              </span>
             </div>
             <div className="p-4">
-              <p className="text-xs font-medium uppercase tracking-wide text-brand-600">{e.category}</p>
-              <h3 className="mt-1 font-semibold text-slate-900 group-hover:text-brand-700">{e.name}</h3>
-              <p className="mt-1 text-sm text-slate-500">
-                {formatDate(e.startAt)} · {e.mode === "ONLINE" ? "Online" : e.venue}
+              <h3 className="font-semibold tracking-tight text-zinc-950 group-hover:text-brand-700">{e.name}</h3>
+              <p className="mt-2 flex items-center gap-1.5 text-sm text-zinc-600">
+                <CalendarDays className="size-3.5 text-zinc-400" aria-hidden /> {formatDate(e.startAt)}
               </p>
-              <p className="mt-2 text-xs text-slate-400">by {e.organization.name}</p>
+              <p className="mt-1 flex items-center gap-1.5 truncate text-sm text-zinc-600">
+                <MapPin className="size-3.5 shrink-0 text-zinc-400" aria-hidden /> {e.mode === "ONLINE" ? "Online" : e.venue}
+              </p>
+              <p className="mt-3 border-t border-zinc-100 pt-3 text-xs text-zinc-500">by {e.organization.name}</p>
             </div>
           </Card>
         </Link>

@@ -1,12 +1,53 @@
-import { Logo } from "@/components/logo";
+import { CalendarCheck2, LayoutTemplate, QrCode, Users } from "lucide-react";
+import { Logo, LogoMark } from "@/components/logo";
 
+const POINTS = [
+  { icon: LayoutTemplate, text: "Design a landing page with templates and drag-and-drop sections" },
+  { icon: CalendarCheck2, text: "Build the registration form and ticket types your event needs" },
+  { icon: QrCode, text: "Participants get a QR ticket and a confirmation email" },
+  { icon: Users, text: "Search, filter and export every registration" },
+];
+
+/** Split screen: the form on the left, a product panel on the right (large screens). */
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-brand-50 via-white to-amber-50 px-4 py-10">
-      <div className="mb-6">
+    <div className="grid min-h-screen bg-white lg:grid-cols-2">
+      <div className="flex flex-col px-6 py-8 sm:px-10">
         <Logo />
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10">{children}</div>
+        <p className="text-xs text-zinc-400">© EventHive</p>
       </div>
-      <div className="w-full max-w-lg">{children}</div>
+      <div className="relative hidden overflow-hidden bg-zinc-950 lg:block">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgb(99_102_241/0.35),transparent_55%),radial-gradient(circle_at_80%_80%,rgb(217_70_239/0.18),transparent_50%)]" aria-hidden />
+        <div className="absolute inset-0 [background-image:radial-gradient(rgb(255_255_255/0.08)_1px,transparent_1px)] [background-size:22px_22px]" aria-hidden />
+        <div className="relative flex h-full flex-col justify-between p-12">
+          <LogoMark className="size-9" />
+          <div>
+            <h2 className="max-w-md text-3xl font-semibold tracking-tight text-white">Everything you need to run a great event.</h2>
+            <ul className="mt-8 space-y-4">
+              {POINTS.map((p) => (
+                <li key={p.text} className="flex items-start gap-3 text-sm text-zinc-300">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-brand-300">
+                    <p.icon className="size-4" aria-hidden />
+                  </span>
+                  <span className="pt-1.5">{p.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-white/5 p-5 backdrop-blur" aria-hidden>
+            <div className="flex items-center justify-between text-xs text-zinc-400">
+              <span>Registrations this week</span>
+              <span className="rounded-md bg-emerald-400/10 px-1.5 py-0.5 text-emerald-300">Open</span>
+            </div>
+            <div className="mt-3 flex h-16 items-end gap-1.5">
+              {[30, 45, 38, 60, 52, 75, 90].map((h, i) => (
+                <div key={i} className="flex-1 rounded-sm bg-gradient-to-t from-brand-500/60 to-brand-300/80" style={{ height: `${h}%` }} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

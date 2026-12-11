@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowDown, ArrowUp, GripVertical } from "lucide-react";
 import { useId, type ReactNode } from "react";
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
@@ -63,18 +64,14 @@ function SortableRow({ id, children }: { id: string; children: (handle: ReactNod
       {...attributes}
       {...listeners}
     >
-      <svg viewBox="0 0 20 20" className="h-4 w-4" fill="currentColor" aria-hidden>
-        <circle cx="7" cy="5" r="1.5" /><circle cx="13" cy="5" r="1.5" />
-        <circle cx="7" cy="10" r="1.5" /><circle cx="13" cy="10" r="1.5" />
-        <circle cx="7" cy="15" r="1.5" /><circle cx="13" cy="15" r="1.5" />
-      </svg>
+      <GripVertical className="size-4" aria-hidden />
     </button>
   );
   return (
     <div
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition, zIndex: isDragging ? 10 : undefined, position: "relative" }}
-      className={isDragging ? "opacity-80 shadow-lg" : undefined}
+      className={isDragging ? "rounded-xl opacity-90 shadow-elevated ring-2 ring-brand-500/30" : undefined}
     >
       {children(handle)}
     </div>
@@ -82,14 +79,14 @@ function SortableRow({ id, children }: { id: string; children: (handle: ReactNod
 }
 
 export function MoveButtons({ index, count, onMove }: { index: number; count: number; onMove: (dir: -1 | 1) => void }) {
-  const btn = "rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:hover:bg-transparent";
+  const btn = "rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:hover:bg-transparent";
   return (
     <span className="flex">
       <button type="button" className={btn} disabled={index === 0} onClick={() => onMove(-1)} aria-label="Move up">
-        ↑
+        <ArrowUp className="size-4" aria-hidden />
       </button>
       <button type="button" className={btn} disabled={index === count - 1} onClick={() => onMove(1)} aria-label="Move down">
-        ↓
+        <ArrowDown className="size-4" aria-hidden />
       </button>
     </span>
   );

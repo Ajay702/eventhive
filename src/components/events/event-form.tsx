@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowLeft, ArrowRight, Check, MapPin, MonitorPlay } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { api, ApiClientError } from "@/lib/client-api";
@@ -103,20 +104,30 @@ export function EventForm({ initial, eventId }: { initial: EventFormValues; even
   return (
     <div className="mx-auto max-w-3xl">
       {/* Stepper */}
-      <ol className="mb-6 grid grid-cols-4 gap-2">
+      <ol className="mb-8 flex items-center">
         {STEPS.map((s, i) => (
-          <li key={s.title}>
+          <li key={s.title} className={cn("flex items-center", i < STEPS.length - 1 && "flex-1")}>
             <button
               type="button"
               onClick={() => (i < step || isEdit ? setStep(i) : undefined)}
-              className={cn("w-full text-left", i > step && !isEdit && "cursor-default")}
+              className={cn("flex items-center gap-2.5 text-left", i > step && !isEdit && "cursor-default")}
             >
-              <div className={cn("h-1.5 rounded-full", i <= step ? "bg-brand-600" : "bg-slate-200")} />
-              <p className={cn("mt-2 text-xs font-medium sm:text-sm", i === step ? "text-brand-700" : "text-slate-500")}>
-                <span className="hidden sm:inline">Step {i + 1}: </span>
+              <span
+                className={cn(
+                  "flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition",
+                  i < step && "bg-brand-600 text-white",
+                  i === step && "bg-white text-brand-700 ring-2 ring-brand-600 shadow-[0_0_0_4px_rgb(99_102_241/0.12)]",
+                  i > step && "bg-white text-slate-400 ring-1 ring-slate-200",
+                )}
+              >
+                {i < step ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : i + 1}
+              </span>
+              <span className={cn("text-sm font-medium", i === step ? "text-slate-950" : "text-slate-500", "max-sm:sr-only")}>
+                <span className="sr-only">Step {i + 1}: </span>
                 {s.title}
-              </p>
+              </span>
             </button>
+            {i < STEPS.length - 1 && <span className={cn("mx-3 h-px flex-1", i < step ? "bg-brand-600" : "bg-slate-200")} aria-hidden />}
           </li>
         ))}
       </ol>
@@ -174,13 +185,16 @@ export function EventForm({ initial, eventId }: { initial: EventFormValues; even
                     <label
                       key={m}
                       className={cn(
-                        "flex cursor-pointer items-center gap-3 rounded-lg border p-3 text-sm",
-                        values.mode === m ? "border-brand-500 bg-brand-50 ring-1 ring-brand-500" : "border-slate-300",
+                        "flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-sm transition",
+                        values.mode === m ? "border-brand-500 bg-brand-50/60 ring-1 ring-brand-500" : "border-slate-200 hover:border-slate-300",
                       )}
                     >
-                      <input type="radio" name="mode" className="accent-brand-600" checked={values.mode === m} onChange={() => set("mode", m)} />
+                      <input type="radio" name="mode" className="sr-only" checked={values.mode === m} onChange={() => set("mode", m)} />
+                      <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg border", values.mode === m ? "border-brand-200 bg-white text-brand-600" : "border-slate-200 bg-slate-50 text-slate-500")}>
+                        {m === "OFFLINE" ? <MapPin className="size-4" aria-hidden /> : <MonitorPlay className="size-4" aria-hidden />}
+                      </span>
                       <span>
-                        <span className="block font-medium">{m === "OFFLINE" ? "📍 In person" : "💻 Online"}</span>
+                        <span className="block font-medium">{m === "OFFLINE" ? "In person" : "Online"}</span>
                         <span className="text-xs text-slate-500">{m === "OFFLINE" ? "At a physical venue" : "Video call or stream"}</span>
                       </span>
                     </label>
@@ -246,7 +260,11 @@ export function EventForm({ initial, eventId }: { initial: EventFormValues; even
 
           <div className="flex items-center justify-between border-t border-slate-100 pt-5">
             <Button type="button" variant="secondary" onClick={() => (step === 0 ? router.back() : setStep(step - 1))}>
-              {step === 0 ? "Cancel" : "← Back"}
+              {step === 0 ? "Cancel" : (
+                <>
+                  <ArrowLeft aria-hidden /> Back
+                </>
+              )}
             </Button>
             <div className="flex gap-2">
               {isEdit && !isLast && (
@@ -255,7 +273,11 @@ export function EventForm({ initial, eventId }: { initial: EventFormValues; even
                 </Button>
               )}
               <Button type="submit" loading={isLast && saving}>
-                {isLast ? (isEdit ? "Save changes" : "Create event") : "Continue →"}
+                {isLast ? (isEdit ? "Save changes" : "Create event") : (
+                  <>
+                    Continue <ArrowRight aria-hidden />
+                  </>
+                )}
               </Button>
             </div>
           </div>

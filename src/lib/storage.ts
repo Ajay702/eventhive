@@ -2,9 +2,13 @@ import "server-only";
 import { mkdir, readFile, writeFile } from "fs/promises";
 import path from "path";
 import { randomUUID } from "crypto";
+import { get, put } from "@vercel/blob";
 
-// Local disk storage. Files are written to UPLOAD_DIR and served by /api/files/[name].
-// To move to S3/Cloudinary later only this file has to change.
+// Files are stored on local disk (UPLOAD_DIR) by default, or in a private Vercel Blob store when the
+// deployment has one connected (BLOB_STORE_ID or BLOB_READ_WRITE_TOKEN). Either way they are served by
+// /api/files/[name], so stored URLs never change. Private: participants' uploaded documents are not on a
+// guessable public URL, only behind the random name.
+const USE_BLOB = Boolean(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN);
 
 const UPLOAD_DIR = path.resolve(process.env.UPLOAD_DIR || "uploads");
 
@@ -32,17 +36,26 @@ export async function saveUpload(file: File, allowed: Record<string, string>) {
   if (!ext) throw new Error(`File type not allowed. Allowed: ${Object.values(allowed).join(", ")}`);
   if (file.size > MAX_UPLOAD_BYTES) throw new Error("File is larger than 5 MB");
 
-  await mkdir(UPLOAD_DIR, { recursive: true });
   const name = `${randomUUID()}.${ext}`; // random name: no path traversal, no collisions
-  await writeFile(path.join(UPLOAD_DIR, name), Buffer.from(await file.arrayBuffer()));
+  if (USE_BLOB) {
+    await put(`uploads/${name}`, file, { access: "private", contentType: file.type, addRandomSuffix: false });
+  } else {
+    await mkdir(UPLOAD_DIR, { recursive: true });
+    await writeFile(path.join(UPLOAD_DIR, name), Buffer.from(await file.arrayBuffer()));
+  }
   return `/api/files/${name}`;
 }
 
 export async function readUpload(name: string) {
   if (!/^[0-9a-f-]{36}\.(png|jpg|webp|gif|pdf)$/.test(name)) return null;
+  const ext = name.split(".").pop()!;
   try {
+    if (USE_BLOB) {
+      const res = await get(`uploads/${name}`, { access: "private" });
+      if (!res || res.statusCode !== 200) return null;
+      return { data: new Uint8Array(await new Response(res.stream).arrayBuffer()), contentType: CONTENT_TYPES[ext] };
+    }
     const data = await readFile(path.join(UPLOAD_DIR, name));
-    const ext = name.split(".").pop()!;
     return { data, contentType: CONTENT_TYPES[ext] };
   } catch {
     return null;

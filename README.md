@@ -30,7 +30,7 @@ Built as the take-home assignment for Addon Shareware Private Limited.
 | ORM | **Prisma 6** | Type-safe queries, readable schema file, migrations. |
 | Validation | **Zod 4** | The same schemas run in the browser (instant feedback) and on the server (the real check). |
 | Auth | **bcrypt + signed JWT in an httpOnly cookie** (`jose`) | Small and easy to explain; no third-party service needed. |
-| UI | **Tailwind CSS 4** | Fast to build a consistent, responsive UI. Container queries make the landing page preview responsive inside the builder. |
+| UI | **Tailwind CSS 4** in the **shadcn/ui** style (class-variance-authority, tailwind-merge, Radix), **Lucide** icons, **Sonner** toasts, **Geist** + Instrument Serif fonts | The component approach most modern SaaS apps use: accessible, consistent and fully in our own code. Container queries make the landing page preview responsive inside the builder. |
 | Drag & drop | **dnd-kit** | Accessible drag-and-drop for sections and form fields (keyboard supported). |
 | Email | **Nodemailer** (any SMTP) | Works with Gmail, Mailtrap, Resend, SendGrid. Falls back to logging the email to the console when no SMTP is configured. |
 | Files | **Local disk** (`/uploads`, served by `/api/files/:name`) | Zero setup. All storage code is in `src/lib/storage.ts`, so switching to S3/Cloudinary touches one file. |
@@ -332,3 +332,11 @@ All endpoints return JSON `{ ...data }` or `{ error, fieldErrors? }` with a prop
 - No email verification or password reset.
 - Admin accounts are created by the seed script (no admin sign-up by design).
 - The builder's live preview uses container queries, so it adapts to the preview width; the full-page preview is the exact public rendering.
+
+---
+
+## Credits
+
+- Demo and marketing photos: [Unsplash](https://unsplash.com) (Unsplash License, free to use), hotlinked from Unsplash's CDN. The list is in `src/lib/stock-images.ts`.
+- Speaker avatars in the demo data: [DiceBear](https://www.dicebear.com) "Notionists" style.
+- UI: [shadcn/ui](https://ui.shadcn.com) conventions, [Radix](https://www.radix-ui.com), [Lucide](https://lucide.dev) icons, [Geist](https://vercel.com/font) and Instrument Serif fonts, [Sonner](https://sonner.emilkowal.ski) toasts.

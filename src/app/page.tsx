@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { formatDate } from "@/lib/dates";
+import { STOCK } from "@/lib/stock-images";
 import { Logo } from "@/components/logo";
 import { ButtonLink, Card, Skeleton } from "@/components/ui";
 
@@ -26,6 +27,13 @@ const FEATURES = [
   { icon: Users, title: "Participant management", text: "Search, filter and inspect every registration, then export the list to CSV." },
   { icon: QrCode, title: "QR tickets & email", text: "Each participant gets a unique registration ID, a QR ticket and a confirmation email." },
   { icon: ShieldCheck, title: "Safe by default", text: "Hashed passwords, server-side access checks and no overbooking, even under load." },
+];
+
+const USE_CASES = [
+  { title: "Conferences & tech fests", text: "Talks, schedules and speaker line-ups", image: STOCK.speakerOnStage, alt: "Speaker on stage in front of a large audience" },
+  { title: "Hackathons", text: "Teams, mentors and seat limits", image: STOCK.hackathonTables, alt: "People working on laptops at long tables" },
+  { title: "Workshops", text: "Small groups, custom questions", image: STOCK.laptopsTogether, alt: "Participants using laptops together" },
+  { title: "Cultural nights & concerts", text: "Big audiences, multiple ticket types", image: STOCK.concertNight, alt: "Crowd at a concert at night" },
 ];
 
 const STEPS = [
@@ -99,6 +107,27 @@ export default function HomePage() {
           </p>
 
           <ProductPreview />
+        </div>
+      </section>
+
+      {/* Use cases: real photos */}
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <p className="text-center text-sm font-medium text-zinc-500">Made for every kind of event</p>
+        <div className="mt-6 grid auto-rows-[180px] grid-cols-2 gap-3 md:grid-cols-4">
+          {USE_CASES.map((u, i) => (
+            <figure
+              key={u.title}
+              className={`group relative overflow-hidden rounded-2xl bg-zinc-100 ${i === 0 ? "col-span-2 row-span-2" : ""} ${i === 3 ? "col-span-2" : ""}`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={u.image} alt={u.alt} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" aria-hidden />
+              <figcaption className="absolute bottom-4 left-4 right-4 text-white">
+                <p className="font-semibold tracking-tight">{u.title}</p>
+                <p className="text-xs text-white/75">{u.text}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 

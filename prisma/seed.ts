@@ -5,6 +5,7 @@
 import { PrismaClient, Prisma } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { randomInt } from "crypto";
+import { STOCK, avatar } from "../src/lib/stock-images";
 
 const prisma = new PrismaClient();
 
@@ -56,6 +57,8 @@ async function main() {
       endAt: ist(eventDate, "18:00"),
       mode: "OFFLINE",
       venue: "Main Auditorium, Block A, Chandigarh University",
+      bannerUrl: STOCK.conferenceCrowd,
+      images: [STOCK.speakerOnStage, STOCK.hackathonTables, STOCK.panelOnStage, STOCK.laptopsTogether, STOCK.audience, STOCK.talkInDarkRoom],
       organizerName: "Campus Tech Club",
       contactEmail: ORG.email,
       contactPhone: "+919876543210",
@@ -89,9 +92,9 @@ async function main() {
               {
                 type: "SPEAKERS", title: "Speakers", position: 2,
                 content: { items: [
-                  { name: "Priya Sharma", role: "Staff Engineer, CloudScale", bio: "Works on distributed systems and developer tooling." },
-                  { name: "Rahul Verma", role: "Founder, BuildSpace India", bio: "Mentor to 50+ student startups." },
-                  { name: "Ananya Gupta", role: "ML Engineer, DataWorks", bio: "Builds production LLM applications." },
+                  { name: "Priya Sharma", role: "Staff Engineer, CloudScale", bio: "Works on distributed systems and developer tooling.", photo: avatar("Priya Sharma") },
+                  { name: "Rahul Verma", role: "Founder, BuildSpace India", bio: "Mentor to 50+ student startups.", photo: avatar("Rahul Verma") },
+                  { name: "Ananya Gupta", role: "ML Engineer, DataWorks", bio: "Builds production LLM applications.", photo: avatar("Ananya Gupta") },
                 ] },
               },
               { type: "SPONSORS", title: "Our Sponsors", position: 3, content: { items: [{ name: "CloudScale", tier: "Gold" }, { name: "DataWorks", tier: "Silver" }, { name: "CodeCamp", tier: "Community" }] } },
@@ -104,7 +107,8 @@ async function main() {
                   { question: "Will I get a certificate?", answer: "Yes, all attendees receive a participation certificate." },
                 ] },
               },
-              { type: "CONTACT", title: "Contact Us", position: 6, content: { email: ORG.email, phone: "+91 98765 43210", note: "We usually reply within a day." } },
+              { type: "GALLERY", title: "Last year at TechFest", position: 6, content: { images: [] } },
+              { type: "CONTACT", title: "Contact Us", position: 7, content: { email: ORG.email, phone: "+91 98765 43210", note: "We usually reply within a day." } },
             ],
           },
         },
@@ -168,27 +172,87 @@ async function main() {
     });
   }
 
-  // A draft event for the second organization
+  // More public events, so the home page shows a few cards: a published one for the second
+  // organization (it still can't see or edit Campus Tech Club's events) and a hackathon on the demo organization.
+  const simpleForm = {
+    create: [
+      { systemKey: "name", label: "Full name", type: "SHORT_TEXT" as const, required: true, position: 0, placeholder: "Your full name" },
+      { systemKey: "email", label: "Email", type: "EMAIL" as const, required: true, position: 1, placeholder: "you@example.com" },
+      { systemKey: "phone", label: "Phone", type: "PHONE" as const, required: false, position: 2 },
+    ],
+  };
   await prisma.event.create({
     data: {
       organizationId: other.id,
       slug: "annual-cultural-night",
       name: "Annual Cultural Night",
-      description: "Music, dance and drama performances by students.",
+      description: "Music, dance and drama performances by students, followed by a live band on the open-air stage.",
       category: "Cultural",
       startAt: ist(isoDay(45), "18:00"),
       endAt: ist(isoDay(45), "22:00"),
-      venue: "Open Air Theatre",
+      venue: "Open Air Theatre, City College",
+      bannerUrl: STOCK.concertNight,
+      images: [STOCK.concertCrowd, STOCK.concertNight],
       organizerName: "Cultural Society",
       contactEmail: "other@college.dev",
-      landingPage: { create: { heroHeading: "Annual Cultural Night" } },
-      formFields: {
-        create: [
-          { systemKey: "name", label: "Full name", type: "SHORT_TEXT", required: true, position: 0 },
-          { systemKey: "email", label: "Email", type: "EMAIL", required: true, position: 1 },
-        ],
+      status: "PUBLISHED",
+      landingPage: {
+        create: {
+          template: "classic",
+          heroHeading: "Annual Cultural Night",
+          heroSubheading: "One evening of music, dance and theatre under the stars",
+          highlights: ["20+ performances", "Live band finale", "Food stalls"],
+          primaryColor: "#e11d48",
+          accentColor: "#f97316",
+          fontFamily: "playfair",
+          sections: {
+            create: [
+              { type: "ABOUT", title: "About the Night", position: 0, content: { body: "Our biggest student showcase of the year: classical and western music, dance troupes, a short play and a live band to close the night." } },
+              { type: "GALLERY", title: "Gallery", position: 1, content: { images: [] } },
+              { type: "VENUE", title: "Venue", position: 2, content: { address: "Open Air Theatre, City College", directions: "Seating opens at 5:30 PM." } },
+            ],
+          },
+        },
       },
+      formFields: simpleForm,
       ticketCategories: { create: [{ name: "General", quantity: 500, position: 0 }] },
+    },
+  });
+
+  await prisma.event.create({
+    data: {
+      organizationId: org.id,
+      slug: "hack-the-campus-2027",
+      name: "Hack the Campus 2027",
+      description: "A 24-hour student hackathon: build something that makes campus life better.",
+      category: "Hackathon",
+      startAt: ist(isoDay(60), "10:00"),
+      endAt: ist(isoDay(61), "10:00"),
+      venue: "Innovation Lab, Block D",
+      bannerUrl: STOCK.hackathonTables,
+      images: [STOCK.laptopsTogether, STOCK.hackathonTables],
+      organizerName: "Campus Tech Club",
+      contactEmail: ORG.email,
+      status: "PUBLISHED",
+      landingPage: {
+        create: {
+          template: "minimal",
+          heroHeading: "Hack the Campus 2027",
+          heroSubheading: "24 hours, teams of four, one goal: make campus life better",
+          highlights: ["24-hour build", "Mentors on call", "Prizes worth ₹1 lakh"],
+          primaryColor: "#059669",
+          accentColor: "#0ea5e9",
+          fontFamily: "grotesk",
+          sections: {
+            create: [
+              { type: "ABOUT", title: "About", position: 0, content: { body: "Form a team of up to four, pick a campus problem and ship a working prototype in 24 hours. Food, Wi-Fi and mentors included." } },
+              { type: "FAQ", title: "FAQs", position: 1, content: { items: [{ question: "Do I need a team?", answer: "No. Come alone and we'll help you find one." }] } },
+            ],
+          },
+        },
+      },
+      formFields: simpleForm,
+      ticketCategories: { create: [{ name: "Participant", quantity: 120, position: 0 }, { name: "Mentor", quantity: 15, position: 1 }] },
     },
   });
 

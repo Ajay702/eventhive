@@ -4,6 +4,7 @@ A full-stack web app where **organizations** sign up, create events, design a **
 
 Built as the take-home assignment for Addon Shareware Private Limited.
 
+**🌐 Live demo:** https://eventhive-brown.vercel.app (logins under [Test credentials](#test-credentials))  
 **▶ Demo video (3 min):** https://youtu.be/MN7JJvWfgG8
 
 ---
@@ -12,14 +13,15 @@ Built as the take-home assignment for Addon Shareware Private Limited.
 
 1. [Tech stack and why](#tech-stack-and-why)
 2. [Run it locally](#run-it-locally)
-3. [Test credentials](#test-credentials)
-4. [Features](#features)
-5. [Database schema](#database-schema)
-6. [Project structure](#project-structure)
-7. [API overview](#api-overview)
-8. [Security](#security)
-9. [Assumptions](#assumptions)
-10. [Known issues and limitations](#known-issues-and-limitations)
+3. [Deployment](#deployment)
+4. [Test credentials](#test-credentials)
+5. [Features](#features)
+6. [Database schema](#database-schema)
+7. [Project structure](#project-structure)
+8. [API overview](#api-overview)
+9. [Security](#security)
+10. [Assumptions](#assumptions)
+11. [Known issues and limitations](#known-issues-and-limitations)
 
 ---
 
@@ -66,6 +68,18 @@ Other scripts:
 | `npm run db:migrate` | Create a new migration after editing `prisma/schema.prisma` |
 
 **Emails:** without SMTP settings the confirmation email is printed in the terminal running `npm run dev`. To send real emails, fill the `SMTP_*` variables (a free [Mailtrap](https://mailtrap.io) sandbox works well).
+
+---
+
+## Deployment
+
+The live demo runs on **Vercel** with **Prisma Postgres** (Vercel Marketplace) and a private **Vercel Blob** store:
+
+- `npm run vercel-build` runs `prisma generate`, `prisma migrate deploy` and `next build`, so every deploy applies new migrations.
+- At runtime the Prisma client uses the pooled connection (`DATABASE_URL_POOLED`) when it is set; migrations use the direct `DATABASE_URL`.
+- Uploads go to the private Blob store when `BLOB_READ_WRITE_TOKEN` / `BLOB_STORE_ID` is set, otherwise to local disk. Both are served through `/api/files/[name]`, so stored links are the same either way.
+- Environment variables on Vercel: `DATABASE_URL`, `DATABASE_URL_POOLED` (set by the database integration), `BLOB_READ_WRITE_TOKEN` (set by the Blob store), `AUTH_SECRET` and `APP_URL`. No SMTP is configured on the demo, so confirmation emails are written to the function logs instead of being sent.
+- Demo data is loaded with `npm run db:seed` against the production database. Anyone can use the demo logins, so the data may be changed by other visitors; re-running the seed resets it.
 
 ---
 
@@ -329,7 +343,7 @@ All endpoints return JSON `{ ...data }` or `{ error, fieldErrors? }` with a prop
 
 ## Known issues and limitations
 
-- **File uploads use local disk.** On serverless hosts (e.g. Vercel) the disk is not persistent, so a production deployment should swap `src/lib/storage.ts` for S3/Cloudinary.
+- The live demo sends no real emails (no SMTP configured there); they appear in the server logs.
 - No rate limiting on login, sign-up, upload and registration endpoints (would add with a middleware/Redis limiter in production).
 - No email verification or password reset.
 - Admin accounts are created by the seed script (no admin sign-up by design).
